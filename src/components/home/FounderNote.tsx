@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { Container, Eyebrow, Section } from "@/components/ui/Container";
 import { ArrowDisc, Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -80,17 +81,19 @@ export async function FounderNote({ founder }: { founder: TeamMember }) {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button href="#book">
-                {ar ? `راسل ${firstName}` : `Write to ${firstName}`}
+                {ar ? `أرسل ${firstName} موجز مشروعك` : `Send ${firstName} your brief`}
                 <ArrowDisc />
               </Button>
               {founder.links?.linkedin && (
                 <Button href={founder.links.linkedin} variant="secondary">
-                  {t("LinkedIn profile")}
+                  LinkedIn
+                  <ArrowUpRight size={15} aria-hidden />
                 </Button>
               )}
               {founder.links?.website && (
                 <Button href={founder.links.website} variant="secondary">
-                  <span dir="ltr">{new URL(founder.links.website).host}</span>
+                  {ar ? "الموقع" : "Website"}
+                  <ArrowUpRight size={15} aria-hidden />
                 </Button>
               )}
             </div>
