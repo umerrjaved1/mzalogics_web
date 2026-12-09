@@ -6,6 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { caseStudies } from "@/content/case-studies";
 import { playStats, rankByPlayStats } from "@/content/play-stats";
 import { rankSites } from "@/content/work-order";
+import { homeAboveWorkSlugs } from "@/content/work-picks";
 import { resolveLocal } from "@/lib/media";
 import { getLocalizer } from "@/lib/i18n/server";
 
@@ -21,7 +22,10 @@ const APP_COUNT = 6;
 
 export async function WorkProof() {
   const { t, lang } = await getLocalizer();
-  const sites = rankSites(caseStudies.filter((study) => !study.storeUrl)).slice(0, SITE_COUNT);
+  // The very best sites are already in the hero and category cards above, so this row
+  // shows the next best instead of repeating the same images.
+  const above = homeAboveWorkSlugs();
+  const sites = rankSites(caseStudies.filter((study) => !study.storeUrl && !above.has(study.slug))).slice(0, SITE_COUNT);
   const topApps = rankByPlayStats(caseStudies.filter((study) => study.storeUrl && playStats[study.slug])).slice(0, APP_COUNT);
   const androidCount = caseStudies.filter((study) => study.storeUrl).length;
 

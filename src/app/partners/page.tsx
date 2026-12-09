@@ -10,6 +10,7 @@ import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { defaultOgImages } from "@/lib/og";
 import { site } from "@/lib/site";
 import { getLocalizer } from "@/lib/i18n/server";
+import { TopWorkShowcase } from "@/components/solutions/TopWorkShowcase";
 
 const title = "Engineering Delivery Partner for Digital Agencies";
 const description =
@@ -64,19 +65,24 @@ export default async function PartnersPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Agency partnerships", path: "/partners" }])} />
       <Section className="dot-grid">
         <Container>
-          <Eyebrow>{t("For agencies and consultancies")}</Eyebrow>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-navy sm:text-5xl">
-            {t("An engineering delivery partner for your client work")}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            {t("You own the client relationship and the strategy. We provide the engineering: estimation, build and ongoing capacity, with direct access to the people doing the work.")}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="#book">
-              {t("Discuss a Partnership")}
-              <ArrowDisc />
-            </Button>
-            <Button href="/work" variant="secondary">{t("Explore Our Work")}</Button>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <Eyebrow>{t("For agencies and consultancies")}</Eyebrow>
+              <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-navy sm:text-5xl">
+                {t("An engineering delivery partner for your client work")}
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+                {t("You own the client relationship and the strategy. We provide the engineering: estimation, build and ongoing capacity, with direct access to the people doing the work.")}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="#book">
+                  {t("Discuss a Partnership")}
+                  <ArrowDisc />
+                </Button>
+                <Button href="/work" variant="secondary">{t("Explore Our Work")}</Button>
+              </div>
+            </div>
+            <TopWorkShowcase />
           </div>
         </Container>
       </Section>

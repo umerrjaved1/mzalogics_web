@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { ArrowDisc, Button } from "@/components/ui/Button";
 import { Container, Eyebrow, Section } from "@/components/ui/Container";
 import { CtaBand } from "@/components/CtaBand";
 import { AiDelivery } from "@/components/home/AiDelivery";
@@ -11,8 +11,7 @@ import { getLocalizer } from "@/lib/i18n/server";
 import { servicesJsonLd } from "@/lib/jsonld";
 
 import { site } from "@/lib/site";
-import { serviceCovers } from "@/content/visuals";
-import { MediaImg } from "@/components/ui/MediaImg";
+import { practiceProjects } from "@/content/work-picks";
 import { ServiceScene } from "@/components/ui/DeviceMockup";
 import { resolveLocal } from "@/lib/media";
 import { defaultOgImages } from "@/lib/og";
@@ -72,36 +71,46 @@ export default async function SolutionsPage() {
               {t("See full pricing for both tracks →")}
             </Link>
           </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 reveal-kids">
-            {services.map((service) => (
-              <Link
-                key={service.slug}
-                href={`/solutions/${service.slug}`}
-                className="card-lift overflow-hidden rounded-[28px] border border-line bg-white"
-              >
-                {resolveLocal((serviceCovers[service.slug] ?? serviceCovers["web-platforms"]).local) ? (
-                  <MediaImg
-                    local={resolveLocal((serviceCovers[service.slug] ?? serviceCovers["web-platforms"]).local) ?? (serviceCovers[service.slug] ?? serviceCovers["web-platforms"]).local}
-                    fallback={resolveLocal((serviceCovers[service.slug] ?? serviceCovers["web-platforms"]).local) ?? (serviceCovers[service.slug] ?? serviceCovers["web-platforms"]).local}
-                    alt=""
-                    className="h-40 w-full"
-                  />
-                ) : (
-                  <div className="h-40 overflow-hidden">
-                    <ServiceScene slug={service.slug} />
+          {/* Seven practices: three across, then two rows of two, so no card is left alone. */}
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 reveal-kids">
+            {services.map((service, index) => {
+              // A real, ranked project for the card image. Maintenance & DevOps has none
+              // (no case study documents ops work), so it keeps an illustration.
+              const project = practiceProjects(service.slug)[service.slug === "product-design" ? 1 : 0];
+              const src = project ? resolveLocal(`/media/work/${project.slug}.jpg`) : undefined;
+              return (
+                <Link
+                  key={service.slug}
+                  href={`/solutions/${service.slug}`}
+                  className={`card-lift overflow-hidden rounded-[28px] border border-line bg-white ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}
+                >
+                  {src ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- same plain-img convention as the rest of the site
+                    <img
+                      src={src}
+                      alt={`${project.title}, built by MZA Logics`}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-video w-full bg-[#f4f6f8] object-cover object-top"
+                    />
+                  ) : (
+                    <div className="aspect-video w-full overflow-hidden">
+                      <ServiceScene slug={service.slug} />
+                    </div>
+                  )}
+                  <div className="p-6">
+                    <p className="text-sm font-semibold text-navy">{service.number}</p>
+                    <h2 className="mt-2 text-xl font-bold text-navy">{service.title}</h2>
+                    <p className="mt-2 text-base leading-relaxed text-muted">{service.summary}</p>
                   </div>
-                )}
-                <div className="p-6">
-                  <p className="text-sm font-semibold text-navy">{service.number}</p>
-                  <h2 className="mt-2 text-xl font-bold text-navy">{service.title}</h2>
-                  <p className="mt-2 text-base leading-relaxed text-muted">{service.summary}</p>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
           <div className="mt-10">
-            <Button href="/contact" className="px-5 py-2.5 pr-5">
+            <Button href="/contact">
               Get a written scope
+              <ArrowDisc />
             </Button>
           </div>
         </Container>

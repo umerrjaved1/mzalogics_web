@@ -22,6 +22,24 @@ const practiceBlend: Record<string, { sites: number; apps: number }> = {
 };
 
 /**
+ * Slugs already shown higher up the home page (hero collage and category
+ * cards), so the "Standout client sites" row can show different sites instead
+ * of repeating the same images a screen apart.
+ */
+export function homeAboveWorkSlugs(): Set<string> {
+  const top = topWork();
+  return new Set([
+    top.site(0).slug,
+    top.otherApp(0).slug,
+    top.aiApp(0).slug,
+    top.otherApp(1).slug,
+    top.site(1).slug,
+    top.aiApp(1).slug,
+    ...practiceProjects("mvp-prototyping").slice(0, 1).map((study) => study.slug),
+  ]);
+}
+
+/**
  * The projects to show for a practice, best first: sites by looks, apps by
  * downloads, and any app whose Google Play listing could not be found goes
  * last (so it only appears when there is nothing better to fill the row).

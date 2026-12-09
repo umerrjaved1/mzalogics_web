@@ -14,6 +14,7 @@ import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { defaultOgImages } from "@/lib/og";
 import { site } from "@/lib/site";
 import { getLocalizer } from "@/lib/i18n/server";
+import { TopWorkShowcase } from "@/components/solutions/TopWorkShowcase";
 
 export function generateStaticParams() {
   return markets.map((market) => ({ slug: market.slug }));
@@ -68,15 +69,20 @@ export default async function MarketPage({ params }: { params: Promise<{ slug: s
       />
       <Section className="dot-grid">
         <Container>
-          <Eyebrow>{market.name}</Eyebrow>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-navy sm:text-5xl">{market.headline}</h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{market.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/contact">
-              {market.cta}
-              <ArrowDisc />
-            </Button>
-            <Button href="/work" variant="secondary">{t("Explore Our Work")}</Button>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <Eyebrow>{market.name}</Eyebrow>
+              <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-navy sm:text-5xl">{market.headline}</h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{market.intro}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="/contact">
+                  {market.cta}
+                  <ArrowDisc />
+                </Button>
+                <Button href="/work" variant="secondary">{t("Explore Our Work")}</Button>
+              </div>
+            </div>
+            <TopWorkShowcase />
           </div>
         </Container>
       </Section>
