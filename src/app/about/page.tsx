@@ -297,18 +297,31 @@ export default async function AboutPage() {
                       <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{t("Focus")}</dt>
                       <dd className="mt-1 font-semibold text-navy">{t(founder.focus)}</dd>
                     </div>
-                    {founder.links?.linkedin ? (
+                    {founder.links?.linkedin || founder.links?.website ? (
                       <div>
                         <dt className="sr-only">{t("Profile")}</dt>
-                        <dd>
-                          <a
-                            href={founder.links.linkedin}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-semibold text-navy underline underline-offset-4 hover:text-emerald-700"
-                          >
-                            LinkedIn ↗
-                          </a>
+                        <dd className="flex flex-col gap-1">
+                          {founder.links?.linkedin ? (
+                            <a
+                              href={founder.links.linkedin}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="font-semibold text-navy underline underline-offset-4 hover:text-emerald-700"
+                            >
+                              LinkedIn ↗
+                            </a>
+                          ) : null}
+                          {founder.links?.website ? (
+                            <a
+                              href={founder.links.website}
+                              target="_blank"
+                              rel="noreferrer"
+                              dir="ltr"
+                              className="font-semibold text-navy underline underline-offset-4 hover:text-emerald-700"
+                            >
+                              {new URL(founder.links.website).host} ↗
+                            </a>
+                          ) : null}
                         </dd>
                       </div>
                     ) : null}

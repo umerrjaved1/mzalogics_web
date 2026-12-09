@@ -88,6 +88,11 @@ export async function FounderNote({ founder }: { founder: TeamMember }) {
                   {t("LinkedIn profile")}
                 </Button>
               )}
+              {founder.links?.website && (
+                <Button href={founder.links.website} variant="secondary">
+                  <span dir="ltr">{new URL(founder.links.website).host}</span>
+                </Button>
+              )}
             </div>
           </Reveal>
         </div>

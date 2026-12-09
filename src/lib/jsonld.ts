@@ -170,6 +170,10 @@ export function personJsonLd(member: TeamMember) {
     description: member.focus,
     url: `${site.url}/team/${member.slug}`,
     knowsAbout: member.skills,
+    // Their own profiles, so search engines can tie the person to their website.
+    ...(member.links
+      ? { sameAs: [member.links.website, member.links.linkedin, member.links.github].filter(Boolean) }
+      : {}),
     worksFor: {
       "@type": "Organization",
       name: site.name,

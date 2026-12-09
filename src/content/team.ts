@@ -66,7 +66,7 @@ export type TeamMember = {
   previously?: string[];
   apps?: TeamApp[];
   projects: TeamProject[];
-  links?: { linkedin?: string; github?: string; dribbble?: string; portfolio?: string; showreel?: string };
+  links?: { linkedin?: string; website?: string; github?: string; dribbble?: string; portfolio?: string; showreel?: string };
 };
 
 export const departments: Department[] = [
@@ -124,7 +124,7 @@ export const team: TeamMember[] = [
     ],
     track: "both",
     projects: [],
-    links: { linkedin: "https://www.linkedin.com/in/umerjaved10/" },
+    links: { linkedin: "https://www.linkedin.com/in/umerjaved10/", website: "https://umer.is-a.dev" },
   },
   {
     slug: "sadaqat-hussain",

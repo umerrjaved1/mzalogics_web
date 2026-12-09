@@ -60,6 +60,7 @@ export default async function TeamMemberPage({ params }: { params: Promise<{ slu
   const firstName = member.name.split(" ")[0];
   const linkLabels: Record<string, string> = {
     linkedin: "LinkedIn",
+    website: "Website",
     github: "GitHub",
     dribbble: "Dribbble",
     portfolio: "Design portfolio",
