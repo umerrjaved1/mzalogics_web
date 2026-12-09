@@ -51,14 +51,37 @@ body {
   color: #09061a;
 }
 
-/* Subtle modern grid */
+/* Page background: a calm paper base with two fixed layers behind everything.
+   - ::before is soft brand colour (mint, violet, cyan) that stays in view as you
+     scroll, so long pages never read as one flat white sheet;
+   - ::after is the faint grid, masked to fade out toward the edges and bottom
+     instead of ruling the whole page like graph paper.
+   Both are position: fixed (cheap to paint, ignored by layout) and sit behind
+   every section, so sections with their own background simply cover them. */
 .site-grid {
   background-color: var(--paper);
+}
+.site-grid::before,
+.site-grid::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.site-grid::before {
+  background:
+    radial-gradient(52rem 34rem at 6% 4%, rgba(0, 245, 160, 0.13), transparent 70%),
+    radial-gradient(46rem 32rem at 98% 18%, rgba(138, 43, 226, 0.09), transparent 70%),
+    radial-gradient(56rem 36rem at 48% 112%, rgba(0, 210, 255, 0.11), transparent 70%);
+}
+.site-grid::after {
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(0, 245, 160, 0.04) 0%, transparent 60%),
-    linear-gradient(to right, rgba(9, 6, 26, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 6, 26, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+    linear-gradient(to right, rgba(9, 6, 26, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 6, 26, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 28%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 28%, #000 30%, transparent 100%);
 }
 
 /* Soft tinted band with gently angled edges, to break up the page rhythm.
