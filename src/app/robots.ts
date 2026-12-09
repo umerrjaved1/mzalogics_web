@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
+  // Staging and other preview deployments: block all crawling.
+  if (process.env.VERCEL_ENV === "preview") {
+    return { rules: [{ userAgent: "*", disallow: "/" }] };
+  }
   return {
     rules: [
       {

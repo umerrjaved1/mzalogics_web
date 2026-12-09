@@ -8,27 +8,33 @@ import { LeadForm } from "@/components/LeadForm";
 import { DealStrip } from "@/components/conversion/DealStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { localBusinessJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
-import { testimonials } from "@/content/testimonials";
+import { showUnattributedTestimonials, testimonials } from "@/content/testimonials";
 import { TeamStrip } from "@/components/home/TeamStrip";
 import { FounderNote } from "@/components/home/FounderNote";
 import { team } from "@/content/team";
 import { testimonialPhotos } from "@/lib/media";
 import { site } from "@/lib/site";
+import { getI18n, getLocalizer } from "@/lib/i18n/server";
+import { localize } from "@/lib/i18n/localize";
 
 /** The person a homepage enquiry actually lands with. */
 const founder = team.find((member) => member.slug === "umer-javed") ?? team[0];
 
-export const metadata: Metadata = {
-  title: "MZA Logics | Mobile Apps, Web Platforms & AI Studio",
-  description:
-    "Senior Lahore studio building mobile apps, web platforms, and AI features for teams worldwide. Fixed written scope, weekly demos, your code and IP from day one.",
+export async function generateMetadata(): Promise<Metadata> {
+  const ctx = await getI18n();
+  const t = (text: string) => localize(text, ctx);
+  return {
+  title: t("MZA Logics | Software Engineering & AI Product Development"),
+  description: t(
+    "Software engineering and AI product partner for international businesses: mobile apps, web platforms, SaaS and AI automation, with written scope and milestones.",
+  ),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "MZA Logics | Mobile Apps, Web Platforms & AI Studio",
+    title: "MZA Logics | Software Engineering & AI Product Development",
     description:
-      "A senior software studio in Lahore building mobile apps, web platforms, and AI features — fixed written scope, your code and IP from day one.",
+      "Software engineering and AI product partner for international businesses: mobile apps, web platforms, SaaS and AI automation, with written scope and milestones.",
     url: site.url,
     siteName: site.name,
     images: [
@@ -40,11 +46,13 @@ export const metadata: Metadata = {
       },
     ],
     type: "website",
-    locale: "en_US",
+    locale: ctx.lang === "ar" ? "ar_AR" : "en_US",
   },
-};
+  };
+}
 
-export default function Home() {
+export default async function Home() {
+  const { lang } = await getLocalizer();
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
@@ -58,11 +66,13 @@ export default function Home() {
       <IndustryStrip />
       <WorkProof />
       {site.showTeam && <TeamStrip />}
-      <Testimonials
-        photos={testimonialPhotos(
-          testimonials.flatMap((item) => (item.attributed ? [item.attributed.slug] : [])),
-        )}
-      />
+      {showUnattributedTestimonials || testimonials.some((item) => item.attributed) ? (
+        <Testimonials
+          photos={testimonialPhotos(
+            testimonials.flatMap((item) => (item.attributed ? [item.attributed.slug] : [])),
+          )}
+        />
+      ) : null}
       <DealStrip />
       {/* Who the enquiry lands with, then the form. They used to share one
           section, which shrank the founder to a thumbnail beside the form. */}
@@ -72,7 +82,11 @@ export default function Home() {
       <LeadForm
         kind="contact"
         title="Get a written scope"
-        intro={`Tell us what you want to build. WhatsApp ${site.phoneDisplay} if it is quicker — we reply within one business day.`}
+        intro={
+          lang === "ar"
+            ? `أخبرنا بما تريد أن تبنيه. راسلنا على واتساب ${site.phoneDisplay} إن كان أسرع — ونرد خلال يوم عمل واحد.`
+            : `Tell us what you want to build. WhatsApp ${site.phoneDisplay} if it is quicker — we reply within one business day.`
+        }
         submitLabel="Send enquiry"
       />
     </>

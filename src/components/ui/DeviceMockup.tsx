@@ -3,6 +3,7 @@
 import React, { useId } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/lib/i18n/client";
 
 /* ------------------------------------------------------------------ */
 /*  Shared tiny SVG charts — crisp, lightweight, no external assets    */
@@ -148,6 +149,7 @@ export function BrowserFrame({
 
 /** A fintech-style mobile app screen */
 export function FinTechAppScreen() {
+  const { t } = useI18n();
   return (
     <div className="flex h-full flex-col bg-gradient-to-b from-navy via-navy to-navy-2 p-4 text-white">
       {/* Status row */}
@@ -161,11 +163,11 @@ export function FinTechAppScreen() {
 
       {/* Balance card */}
       <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm">
-        <div className="text-[11px] font-medium text-white/60">Total Balance</div>
+        <div className="text-[11px] font-medium text-white/60">{t("Total Balance")}</div>
         <div className="mt-1 text-2xl font-extrabold tracking-tight">$24,890.50</div>
         <div className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-accent-2">
           <span>↑ 12.4%</span>
-          <span className="text-white/40">this month</span>
+          <span className="text-white/40">{t("this month")}</span>
         </div>
         <div className="mt-3">
           <Sparkline className="h-10 w-full" stroke="#00f5a0" />
@@ -179,7 +181,7 @@ export function FinTechAppScreen() {
             <span className="grid h-7 w-7 place-items-center rounded-full bg-accent-2/15 text-accent-2">
               <span className="h-2 w-2 rounded-full bg-accent-2" />
             </span>
-            <span className="text-[10px] font-medium text-white/80">{a}</span>
+            <span className="text-[10px] font-medium text-white/80">{t(a)}</span>
           </div>
         ))}
       </div>
@@ -187,8 +189,8 @@ export function FinTechAppScreen() {
       {/* Transactions */}
       <div className="mt-4 flex-1">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold text-white/70">Recent activity</span>
-          <span className="text-[10px] font-medium text-accent-2">See all</span>
+          <span className="text-[11px] font-semibold text-white/70">{t("Recent activity")}</span>
+          <span className="text-[10px] font-medium text-accent-2">{t("See all")}</span>
         </div>
         <div className="mt-2 space-y-2">
           {[
@@ -201,8 +203,8 @@ export function FinTechAppScreen() {
                 {row.n[0]}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[11px] font-semibold">{row.n}</div>
-                <div className="text-[10px] text-white/50">{row.s}</div>
+                <div className="truncate text-[11px] font-semibold">{t(row.n)}</div>
+                <div className="text-[10px] text-white/50">{t(row.s)}</div>
               </div>
               <span className={cn("text-[11px] font-bold", row.t)}>{row.v}</span>
             </div>
@@ -220,7 +222,7 @@ export function FinTechAppScreen() {
               i === 0 ? "text-accent-2" : "text-white/50"
             )}
           >
-            {n}
+            {t(n)}
           </span>
         ))}
       </div>
@@ -313,20 +315,21 @@ export function DashboardScreen() {
 
 /** Compact AI assistant overlay for solution scenes */
 export function AiAgentScreen() {
+  const { t } = useI18n();
   return (
     <div className="flex h-full min-h-[220px] flex-col bg-navy p-4 text-white">
-      <div className="text-xs font-semibold text-white/80">Claims assistant</div>
+      <div className="text-xs font-semibold text-white/80">{t("Claims assistant")}</div>
       <div className="mt-3 space-y-2">
         <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-white/10 px-3 py-2 text-sm leading-relaxed text-white/90">
-          What is the waiting period on policy NF-2041?
+          {t("What is the waiting period on policy NF-2041?")}
         </div>
         <div className="ml-auto max-w-[90%] rounded-2xl rounded-tr-sm bg-emerald-500/20 px-3 py-2 text-sm leading-relaxed text-white">
-          14 days after issue. Cited from §3.2 of the policy pack.
+          {t("14 days after issue. Cited from §3.2 of the policy pack.")}
         </div>
       </div>
       <div className="mt-auto flex items-center justify-between rounded-xl bg-white/5 px-3 py-2 text-xs text-white/80">
-        <span>Human review on low confidence</span>
-        <span className="font-semibold text-emerald-300">Cited</span>
+        <span>{t("Human review on low confidence")}</span>
+        <span className="font-semibold text-emerald-300">{t("Cited")}</span>
       </div>
     </div>
   );
@@ -334,13 +337,14 @@ export function AiAgentScreen() {
 
 /** Simple multi-region status map */
 export function CloudMapScreen() {
+  const { t } = useI18n();
   return (
     <div className="flex h-full min-h-[180px] flex-col bg-gradient-to-br from-navy to-navy-2 p-3 text-white sm:min-h-[220px] sm:p-4">
-      <div className="text-xs font-semibold text-white/80">Global cluster</div>
+      <div className="text-xs font-semibold text-white/80">{t("Global cluster")}</div>
       <div className="mt-3 grid flex-1 grid-cols-3 gap-1.5 sm:mt-4 sm:gap-2">
         {[
           { r: "Virginia", ms: "18ms" },
-          { r: "Frankfurt", ms: "24ms" },
+          { r: "London", ms: "24ms" },
           { r: "Dubai", ms: "32ms" },
         ].map((n) => (
           <div key={n.r} className="min-w-0 rounded-xl border border-white/10 bg-white/5 px-1.5 py-2 sm:p-3">
@@ -350,23 +354,24 @@ export function CloudMapScreen() {
           </div>
         ))}
       </div>
-      <div className="mt-3 text-xs font-semibold text-white/80 sm:text-sm">Regions live. Rollback ready.</div>
+      <div className="mt-3 text-xs font-semibold text-white/80 sm:text-sm">{t("Regions live. Rollback ready.")}</div>
     </div>
   );
 }
 
 export function MvpStoryboard() {
+  const { t } = useI18n();
   const days = [
-    { d: "Day 1", l: "Spec" },
-    { d: "Day 7", l: "Build" },
-    { d: "Day 14", l: "Launch" },
+    { d: "Step 1", l: "Spec" },
+    { d: "Step 2", l: "Build" },
+    { d: "Step 3", l: "Launch" },
   ];
   return (
     <div className="grid h-full min-h-[140px] grid-cols-3 gap-1.5 bg-paper p-2 sm:min-h-[160px] sm:gap-2 sm:p-3">
       {days.map((step) => (
         <div key={step.d} className="flex min-w-0 flex-col rounded-xl border border-black/8 bg-white px-1.5 py-2 sm:p-3">
-          <span className="text-[11px] font-semibold text-muted sm:text-xs">{step.d}</span>
-          <span className="mt-auto text-sm font-bold text-navy sm:text-base">{step.l}</span>
+          <span className="text-[11px] font-semibold text-muted sm:text-xs">{t(step.d)}</span>
+          <span className="mt-auto text-sm font-bold text-navy sm:text-base">{t(step.l)}</span>
           <span className="mt-2 h-1.5 rounded-full bg-navy/80" />
         </div>
       ))}
@@ -595,11 +600,12 @@ function SceneFrame({ url, children }: { url: string; children: React.ReactNode 
  * the brand palette — it can never 404 and never pretends to be a screenshot.
  */
 export function ServiceScene({ slug, className }: { slug: string; className?: string }) {
+  const { t } = useI18n();
   return (
     <div
       className={cn("h-full w-full", className)}
       role="img"
-      aria-label={serviceSceneLabel[slug] ?? "Illustration of a software product interface"}
+      aria-label={t(serviceSceneLabel[slug] ?? "Illustration of a software product interface")}
     >
       {slug === "app-development" ? (
         <div className="flex h-full items-start justify-center overflow-hidden bg-gradient-to-b from-[#eef0f6] to-paper px-4 pt-5">
@@ -668,10 +674,11 @@ export function HeroProductVisual({ className }: { className?: string }) {
 export type HeroShot = { src: string; alt: string; href: string; eyebrow?: string };
 
 function ShotTile({ shot, eager = false }: { shot: HeroShot; eager?: boolean }) {
+  const { t } = useI18n();
   return (
     <Link
       href={shot.href}
-      aria-label={`${shot.alt} — see the case study`}
+      aria-label={`${shot.alt} — ${t("see the case study")}`}
       className="group relative block overflow-hidden rounded-2xl border border-white/70 bg-white p-1 shadow-lg"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -682,13 +689,14 @@ function ShotTile({ shot, eager = false }: { shot: HeroShot; eager?: boolean }) 
         className="aspect-[16/10] w-full rounded-xl object-cover"
       />
       <span className="absolute left-2.5 top-2.5 max-w-[calc(100%-1.25rem)] truncate rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-navy shadow-sm">
-        {shot.eyebrow ?? "Project"}
+        {t(shot.eyebrow ?? "Project")}
       </span>
     </Link>
   );
 }
 
 export function HeroFeatureGraphics({ shots, className }: { shots: HeroShot[]; className?: string }) {
+  const { t } = useI18n();
   if (shots.length === 0) return <HeroProductVisual className={className} />;
   const deck = shots.slice(0, 3);
   const lead = deck[deck.length - 1];
@@ -706,10 +714,10 @@ export function HeroFeatureGraphics({ shots, className }: { shots: HeroShot[]; c
       <div className="overflow-hidden rounded-[28px] border border-white/40 bg-navy p-3 shadow-[0_24px_60px_-28px_rgba(9,6,26,0.55)] sm:hidden">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-navy">
-            Published work
+            {t("Published work")}
           </span>
           <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white">
-            Apps · Web · AI
+            {t("Apps · Web · AI")}
           </span>
         </div>
         <ShotTile shot={lead} eager />
@@ -721,7 +729,7 @@ export function HeroFeatureGraphics({ shots, className }: { shots: HeroShot[]; c
           </div>
         ) : null}
         <p className="mt-3 text-center text-xs font-semibold text-white/80">
-          Fixed scope · Weekly demos · Your code + IP
+          {t("Fixed scope · Weekly demos · Your code + IP")}
         </p>
       </div>
 
@@ -730,17 +738,17 @@ export function HeroFeatureGraphics({ shots, className }: { shots: HeroShot[]; c
         <div className="pointer-events-none absolute -right-28 -top-32 h-80 w-80 rounded-full bg-accent-2/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-28 left-0 h-72 w-72 rounded-full bg-accent-cyan/12 blur-3xl" />
         <div className="absolute left-5 top-5 z-40 rounded-full bg-white px-4 py-2 text-xs font-bold uppercase tracking-wide text-navy shadow-sm">
-          Published Work
+          {t("Published work")}
         </div>
         <div className="absolute right-5 top-5 z-40 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur">
-          Apps · Web · AI
+          {t("Apps · Web · AI")}
         </div>
 
         {deck.map((shot, i) => (
           <Link
             key={shot.src}
             href={shot.href}
-            aria-label={`${shot.alt} — see the case study`}
+            aria-label={`${shot.alt} — ${t("see the case study")}`}
             className={cn(
               "group absolute block overflow-hidden rounded-[26px] border border-white/70 bg-white p-1.5 shadow-[0_24px_60px_-22px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:z-40 hover:scale-[1.03] hover:rotate-0",
               poses[i],
@@ -754,7 +762,7 @@ export function HeroFeatureGraphics({ shots, className }: { shots: HeroShot[]; c
               className="aspect-[16/9] w-full rounded-[20px] object-cover"
             />
             <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy shadow-sm">
-              {shot.eyebrow ?? "Project"}
+              {t(shot.eyebrow ?? "Project")}
             </span>
           </Link>
         ))}
@@ -762,7 +770,7 @@ export function HeroFeatureGraphics({ shots, className }: { shots: HeroShot[]; c
         <div className="absolute inset-x-5 bottom-5 z-40 hidden gap-2 rounded-[26px] border border-white/15 bg-white/10 p-3 text-white shadow-2xl backdrop-blur-md sm:grid sm:grid-cols-3">
           {["Fixed scope", "Weekly demos", "Your code + IP"].map((item) => (
             <div key={item} className="rounded-2xl bg-white/10 px-3 py-2 text-center text-xs font-semibold">
-              {item}
+              {t(item)}
             </div>
           ))}
         </div>

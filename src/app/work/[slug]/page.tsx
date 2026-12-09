@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight, ExternalLink, Play } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container, Eyebrow, Section } from "@/components/ui/Container";
 import { CtaBand } from "@/components/CtaBand";
 import { TrustPoints } from "@/components/conversion/TrustPoints";
-import { caseStudies, getCaseStudy, type CaseStudy } from "@/content/case-studies";
+import { caseStudies, getCaseStudy, originLabel, type CaseStudy } from "@/content/case-studies";
 import { CaseStudyCover } from "@/components/ui/CaseStudyCover";
 import { resolveLocal } from "@/lib/media";
 
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
+import { TrackView } from "@/components/TrackView";
 import { defaultOgImages } from "@/lib/og";
 
 /** Search snippets cut off near 160 characters, and most summaries alone ran
@@ -63,6 +65,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <>
+      <TrackView event="case_study_viewed" label={study.slug} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -92,6 +95,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               study.client
             )}
           </p>
+          {study.origin ? (
+            <p className="mt-3 inline-flex rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-navy">
+              {originLabel[study.origin]}
+            </p>
+          ) : null}
+          {study.role ? <p className="mt-2 text-sm text-muted">Our role: {study.role}</p> : null}
           <div className="relative mt-8 overflow-hidden rounded-[28px] border border-black/8">
             <CaseStudyCover
               industry={study.industry}
@@ -123,14 +132,24 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </span>
             ))}
           </div>
-          <div className="mt-10 flex flex-wrap gap-3">
+          {/* One clear primary action (the live thing), then the enquiry as the secondary. */}
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             {study.storeUrl ? (
-              <Button href={study.storeUrl}>View on Google Play</Button>
+              <Button href={study.storeUrl}>
+                <Play size={15} fill="currentColor" aria-hidden />
+                View on Google Play
+              </Button>
             ) : null}
             {study.siteUrl ? (
-              <Button href={study.siteUrl}>Visit the site</Button>
+              <Button href={study.siteUrl}>
+                <ExternalLink size={16} aria-hidden />
+                Visit the site
+              </Button>
             ) : null}
-            <Button href="/contact">Discuss a similar project</Button>
+            <Button href="/contact" variant="secondary">
+              Discuss a similar project
+              <ArrowRight size={16} aria-hidden className="transition-transform group-hover/btn:translate-x-0.5" />
+            </Button>
           </div>
           <TrustPoints className="mt-6 justify-start" />
           {related.length > 0 ? (

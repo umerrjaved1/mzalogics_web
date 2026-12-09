@@ -33,10 +33,10 @@ export function TeamGallery() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Studio</p>
           <h2 className="mt-3 text-4xl font-bold tracking-tight text-navy sm:text-5xl">
-            Built in DHA, shipped worldwide
+            Built for teams worldwide
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-            144 G Block, DHA Phase 1, Lahore. Senior engineers who treat your product like our own.
+            Senior engineers who treat your product like our own.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:hidden">

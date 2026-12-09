@@ -32,7 +32,7 @@ export function TeamSection() {
               Meet Your Dedicated Engineering Pod
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-              {site.teamSize} named engineers, architects, designers, and QA specialists in Lahore. No bait-and-switch between pitch and delivery. Pick the exact seniority and rate card that fits your budget.
+              {site.teamSize} named engineers, architects, designers, and QA specialists. No bait-and-switch between pitch and delivery. Pick the exact seniority and rate card that fits your budget.
             </p>
           </div>
 

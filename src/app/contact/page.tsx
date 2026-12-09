@@ -4,12 +4,18 @@ import { BookingPanel } from "@/components/conversion/BookingPanel";
 import { TrustPoints } from "@/components/conversion/TrustPoints";
 import { Container, Eyebrow, Section } from "@/components/ui/Container";
 import { site } from "@/lib/site";
+import { getI18n, getLocalizer } from "@/lib/i18n/server";
+import { localize } from "@/lib/i18n/localize";
 import { defaultOgImages } from "@/lib/og";
 
-export const metadata: Metadata = {
-  title: "Book a Discovery Call",
-  description:
+export async function generateMetadata(): Promise<Metadata> {
+  const ctx = await getI18n();
+  const t = (text: string) => localize(text, ctx);
+  return {
+  title: t("Book a Discovery Call"),
+  description: t(
     "Book a free 20-minute call, message us on WhatsApp, or send a short brief. NDA before project details; reply within one business day.",
+  ),
   alternates: {
     canonical: "/contact",
   },
@@ -20,24 +26,27 @@ export const metadata: Metadata = {
     url: `${site.url}/contact`,
     images: defaultOgImages,
   },
-};
+  };
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { t, lang } = await getLocalizer();
   return (
     <>
       <Section className="dot-grid pb-0 sm:pb-0">
         <Container>
-          <Eyebrow>Contact</Eyebrow>
+          <Eyebrow>{t("Contact")}</Eyebrow>
           <h1 className="mt-3 text-4xl font-bold tracking-tight text-navy sm:text-5xl">
-            Book a discovery call
+            {t("Book a discovery call")}
           </h1>
           <p className="mt-4 max-w-xl text-muted">
-            Pick a slot below, message us on WhatsApp {site.phoneDisplay}, or send a brief with the
-            form. You talk to an engineer, and we reply within one business day.
+            {lang === "ar"
+              ? `اختر موعداً أدناه، أو راسلنا على واتساب ${site.phoneDisplay}، أو أرسل ملخصاً عبر النموذج. ستتحدث مع مهندس، ونرد خلال يوم عمل واحد.`
+              : `Pick a slot below, message us on WhatsApp ${site.phoneDisplay}, or send a brief with the form. You talk to an engineer, and we reply within one business day.`}
           </p>
           <TrustPoints className="mt-6 justify-start" />
           <p className="mt-6 text-sm text-muted">
-            {site.locations[0].address}, {site.locations[0].detail}
+            {t(site.locations[0].address)}, {t(site.locations[0].detail)}
           </p>
         </Container>
       </Section>

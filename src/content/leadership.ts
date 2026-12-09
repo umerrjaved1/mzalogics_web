@@ -7,7 +7,7 @@ export const leadership = [
 ] as const;
 
 export const foundation =
-  "MZA Logics was founded in 2021 in Lahore by senior engineers who kept watching growing businesses get forced into software built for someone else. The studio exists to do the opposite: software designed around how your business already operates, at rates a growing company can actually pay.";
+  "MZA Logics was founded in 2021 by senior engineers who kept watching growing businesses get forced into software built for someone else. The studio exists to do the opposite: software designed around how your business already operates, at rates a growing company can actually pay.";
 
 export const philosophy =
   "We start with your workflow, your users, and your numbers — then pick the simplest technology that does the job. If a template or an off-the-shelf tool solves your problem better than custom code, we say so before you spend anything.";
@@ -39,7 +39,7 @@ export const whyChoose = [
   "Fixed written scope before work starts — no surprise invoices",
   "Your repository, your cloud accounts, your IP — no lock-in to us",
   "Weekly demos and a written status note, so you always know where the build is",
-  "Android depth few studios match: 35 published apps on Google Play",
+  "Android depth few studios match: 40 published apps on Google Play",
   "Two delivery tracks — AI-assisted for speed, fully hand-written when policy requires it",
 ] as const;
 

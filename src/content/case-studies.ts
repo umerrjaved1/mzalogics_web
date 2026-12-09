@@ -1,4 +1,34 @@
+/**
+ * Review workflow for every project. Only "approved-public" and
+ * "anonymized-approved" are ever rendered or listed in the sitemap.
+ */
+export type ReviewStatus =
+  | "incomplete"
+  | "evidence-collected"
+  | "client-review-required"
+  | "owner-review"
+  | "approved-public"
+  | "anonymized-approved"
+  | "rejected"
+  | "expired-review";
+
+/** What kind of proof this is, shown as a label so visitors are never misled. */
+export type ProjectOrigin = "client" | "anonymized-client" | "internal-demo" | "own-product";
+
+export const originLabel: Record<ProjectOrigin, string> = {
+  client: "Client project",
+  "anonymized-client": "Anonymized client project",
+  "internal-demo": "Internal demonstration",
+  "own-product": "MZA Logics product",
+};
+
 export type CaseStudy = {
+  /** Defaults to LEGACY_STATUS when unset. */
+  status?: ReviewStatus;
+  /** Unset until the owner confirms which kind of project this is. */
+  origin?: ProjectOrigin;
+  /** MZA Logics' verified role on the project, once confirmed. */
+  role?: string;
   slug: string;
   industry: string;
   title: string;
@@ -46,6 +76,7 @@ function androidApp(input: {
     metrics: [],
     stack: ["Android", "Google Play"],
     storeUrl,
+    ...(input.id.startsWith("com.mzalogics.") ? { origin: "own-product" as const } : {}),
   };
 }
 
@@ -81,7 +112,7 @@ function webProject(input: {
  * Descriptions stay with those sources. No download counts or outcome
  * percentages are invented here.
  */
-export const caseStudies: CaseStudy[] = [
+export const allCaseStudies: CaseStudy[] = [
   androidApp({
     slug: "mza-speaker-cleaner",
     title: "Speaker Cleaner & Water Eject",
@@ -553,7 +584,78 @@ export const caseStudies: CaseStudy[] = [
     summary: "Live flight status and tracking.",
     includes: "Flight status and a tracker view.",
   }),
+  // The rest of the "TF Incredible Apps" publisher page on Google Play.
+  androidApp({
+    slug: "voice-changer-ai-effects",
+    title: "Voice Changer AI Funny Effects",
+    industry: "Media",
+    id: "com.voicy.changereffects.inc",
+    summary: "Record your voice, add funny effects, explore AI voices and prank sounds.",
+    includes: "Voice recording with effects, AI voices and prank sounds.",
+  }),
+  androidApp({
+    slug: "phone-cleaner-ai-junk-cleaner",
+    title: "Phone Cleaner: Ai Junk Cleaner",
+    industry: "Utilities",
+    id: "com.tf.phonecleaner.booster",
+    summary: "A phone cleaner that clears junk, removes duplicate files and saves space.",
+    includes: "Junk clearing and duplicate-file removal.",
+  }),
+  androidApp({
+    slug: "screen-mirror-tv-media-cast",
+    title: "Screen Mirror: TV Media Cast",
+    industry: "TV & casting",
+    id: "casttv.screenmirroring.chromecast.player",
+    summary: "Fast screen mirroring to a TV or PC, with video and photo casting in HD.",
+    includes: "Screen mirroring and casting of video and photos.",
+  }),
+  androidApp({
+    slug: "live-wallpaper-4k-wallart",
+    title: "4K Live Wallpaper - HD WallArt",
+    industry: "Media",
+    id: "silly.smily.live4kwallpaper",
+    summary: "4K HD live wallpapers for the home and lock screen.",
+    includes: "A library of live wallpapers for home and lock screens.",
+  }),
+  androidApp({
+    slug: "funny-prank-sounds-prank-call",
+    title: "Funny Prank Sounds: Prank Call",
+    industry: "Entertainment",
+    id: "com.pranksound.funny.fart.airhorn.soundboard",
+    summary: "Fart, horn and clipper sounds, your own prank sounds and a fake video call prank.",
+    includes: "A prank sound board with custom sounds and a fake video call.",
+  }),
+  {
+    ...webProject({
+      slug: "bumayed",
+      title: "BuMayed",
+      industry: "Marketplace",
+      summary: "A UAE motors marketplace for cars, motorcycles, boats, number plates and real estate.",
+      approach:
+        "A bilingual English and Arabic classifieds site where dealers and private sellers post ads across all seven emirates, with moderated ads, verified dealers and search by make, model, emirate and category.",
+      outcome: "The site is live at bumayed.com.",
+      stack: ["Web"],
+      siteUrl: "https://bumayed.com/",
+    }),
+    origin: "own-product" as const,
+  },
 ];
+
+/**
+ * Every entry below predates the review workflow and was already live on the
+ * site, so it keeps its published state until the owner reviews it. Several
+ * entries were compiled from team members' CVs; the owner must confirm MZA
+ * Logics' role on each and set status/origin explicitly (see the report).
+ */
+export const LEGACY_STATUS: ReviewStatus = "approved-public";
+
+export function isPublic(study: CaseStudy) {
+  const status = study.status ?? LEGACY_STATUS;
+  return status === "approved-public" || status === "anonymized-approved";
+}
+
+/** The only list the site renders. */
+export const caseStudies: CaseStudy[] = allCaseStudies.filter(isPublic);
 
 export function getCaseStudy(slug: string) {
   return caseStudies.find((study) => study.slug === slug);

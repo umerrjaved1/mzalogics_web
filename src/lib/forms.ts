@@ -1,5 +1,5 @@
 /** "estimate" is the lighter capture from the pricing estimator. */
-export type FormKind = "contact" | "talent" | "rescue" | "career" | "estimate";
+export type FormKind = "contact" | "talent" | "rescue" | "career" | "estimate" | "partner";
 
 export type FormPayload = {
   kind: FormKind;

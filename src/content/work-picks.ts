@@ -1,0 +1,67 @@
+import { caseStudies, type CaseStudy } from "@/content/case-studies";
+import { playStats, rankByPlayStats } from "@/content/play-stats";
+import { rankSites } from "@/content/work-order";
+
+const isSite = (study: CaseStudy) => !study.storeUrl;
+const isApp = (study: CaseStudy) => Boolean(study.storeUrl);
+
+/** Which work is relevant to each practice, before ranking. */
+const practicePool: Record<string, (study: CaseStudy) => boolean> = {
+  "app-development": isApp,
+  "ai-development": (study) => study.industry === "AI & photo" || study.slug === "ai-voice-changer" || study.slug === "inro",
+  "web-platforms": isSite,
+  cms: (study) => study.stack.includes("WordPress"),
+  "product-design": () => true,
+  "mvp-prototyping": (study) => isApp(study) || ["sellio", "inro", "digsup", "voice-actor-studio"].includes(study.slug),
+};
+
+/** Practices that show a blend of sites and apps: how many of each. */
+const practiceBlend: Record<string, { sites: number; apps: number }> = {
+  "product-design": { sites: 4, apps: 2 },
+  "mvp-prototyping": { sites: 4, apps: 2 },
+};
+
+/**
+ * The projects to show for a practice, best first: sites by looks, apps by
+ * downloads, and any app whose Google Play listing could not be found goes
+ * last (so it only appears when there is nothing better to fill the row).
+ */
+export function practiceProjects(slug: string, limit = 6): CaseStudy[] {
+  const inPool = practicePool[slug];
+  if (!inPool) return [];
+  const pool = caseStudies.filter(inPool);
+  const sites = rankSites(pool.filter(isSite));
+  const apps = rankByPlayStats(pool.filter(isApp));
+  const blend = practiceBlend[slug];
+  if (blend) {
+    const verified = apps.filter((study) => playStats[study.slug]);
+    const chosen = [...sites.slice(0, blend.sites), ...verified.slice(0, blend.apps)];
+    return chosen.slice(0, limit);
+  }
+  // Apps are already downloads-first with unknowns last. AI is mostly apps, so they lead
+  // there; elsewhere the best-looking sites lead.
+  return (slug === "ai-development" ? [...apps, ...sites] : [...sites, ...apps]).slice(0, limit);
+}
+
+/**
+ * The strongest work for each kind of proof, from the same rankings the Work
+ * page uses: sites best-looking first, apps most downloaded first. Apps are
+ * only picked when their Google Play listing was read with real download
+ * numbers, so an app that is no longer listed never becomes a headline image.
+ *
+ * Index 0 is the best; the home hero uses those, and the category cards use
+ * index 1 so the same project is not shown twice on one page.
+ */
+export function topWork() {
+  const sites = rankSites(caseStudies.filter((study) => !study.storeUrl));
+  const liveApps = rankByPlayStats(caseStudies.filter((study) => study.storeUrl && playStats[study.slug]));
+  const aiApps = liveApps.filter((study) => study.industry === "AI & photo");
+  const otherApps = liveApps.filter((study) => study.industry !== "AI & photo");
+  const pick = (list: CaseStudy[], index: number) => list[index] ?? list[0];
+  return {
+    site: (index: number) => pick(sites, index),
+    app: (index: number) => pick(liveApps, index),
+    aiApp: (index: number) => pick(aiApps, index),
+    otherApp: (index: number) => pick(otherApps, index),
+  };
+}

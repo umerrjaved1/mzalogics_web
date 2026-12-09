@@ -28,7 +28,7 @@ export function TeamStrip() {
               The people you will actually work with
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-              A small senior team in Lahore. The people you meet on the call are the ones who build
+              A small senior team. The people you meet on the call are the ones who build
               it.
               {previously.length > 0 ? ` Our engineers have previously worked at ${previously.join(", ")}.` : ""}
             </p>

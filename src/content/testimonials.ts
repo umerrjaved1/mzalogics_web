@@ -23,6 +23,14 @@ export type Testimonial = {
   };
 };
 
+/**
+ * None of the quotes below is attributed yet, so they cannot be verified by a
+ * visitor. The international brief allows only approved testimonials, so the
+ * section is hidden until a quote is attributed or the owner confirms these
+ * are genuine, approved client words and sets this to true.
+ */
+export const showUnattributedTestimonials = false as boolean;
+
 export const testimonials: Testimonial[] = [
   {
     quote:

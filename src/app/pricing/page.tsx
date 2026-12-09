@@ -6,7 +6,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PricingTables } from "@/components/PricingTables";
 import { TalentRateDeck } from "@/components/pricing/TalentRateDeck";
-import { TrackComparisonTable } from "@/components/AiPractice";
+import { TrackComparisonTable } from "@/components/pricing/TrackComparisonTable";
 import { DealStrip } from "@/components/conversion/DealStrip";
 import { StarterDeal } from "@/components/pricing/StarterDeal";
 import { addOns, everyEngagementIncludes, pricingNotes } from "@/content/pricing";
@@ -15,22 +15,26 @@ import { pricingFaqs } from "@/content/faqs";
 import { breadcrumbJsonLd, faqJsonLd, pricingJsonLd } from "@/lib/jsonld";
 
 import { site } from "@/lib/site";
+import { TrackView } from "@/components/TrackView";
+import { getI18n, getLocalizer } from "@/lib/i18n/server";
+import { localize } from "@/lib/i18n/localize";
+import { CURRENCIES, REGIONS } from "@/lib/i18n/config";
 import { defaultOgImages } from "@/lib/og";
 
 /** What every engagement starts with: a written scope and a fixed price. */
-function WrittenScopeVisual() {
+function WrittenScopeVisual({ t }: { t: (text: string) => string }) {
   return (
     <div
       className="mx-auto w-full max-w-[520px] rounded-[28px] border border-black/8 bg-white p-6 shadow-[0_24px_60px_rgba(9,6,26,0.10)] sm:p-8"
       role="img"
-      aria-label="Illustration of the written scope every project starts with: named deliverables, a timeline, and one fixed price"
+      aria-label={t("Your written scope")}
     >
       <div className="flex items-center justify-between border-b border-black/8 pb-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-muted">Before any work starts</p>
-          <p className="mt-1 text-lg font-extrabold text-navy">Your written scope</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-muted">{t("Before any work starts")}</p>
+          <p className="mt-1 text-lg font-extrabold text-navy">{t("Your written scope")}</p>
         </div>
-        <span className="rounded-full bg-accent-2/20 px-3 py-1 text-xs font-bold text-navy">Fixed price</span>
+        <span className="rounded-full bg-accent-2/20 px-3 py-1 text-xs font-bold text-navy">{t("Fixed price")}</span>
       </div>
       <ul className="mt-4 space-y-3 text-sm text-navy">
         {[
@@ -43,22 +47,28 @@ function WrittenScopeVisual() {
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-700 text-white">
               <Check size={13} strokeWidth={3} aria-hidden />
             </span>
-            {line}
+            {t(line)}
           </li>
         ))}
       </ul>
       <div className="mt-5 rounded-2xl bg-paper px-4 py-3 text-sm text-muted">
-        Signed by both sides — then the build starts.
+        {t("Signed by both sides — then the build starts.")}
       </div>
     </div>
   );
 }
 
-export const metadata: Metadata = {
-  title: "Pricing: Plans, Pods & Sprint Rates",
+export async function generateMetadata(): Promise<Metadata> {
+  const ctx = await getI18n();
+  const t = (text: string) => localize(text, ctx);
+  const ar = ctx.lang === "ar";
+  return {
+  title: t("Pricing: Plans, Pods & Sprint Rates"),
   description: isPromoActive()
-    ? `${promo.discountLabel} studio rates while the Q4 offer runs. AI-track builds from $940, hand-crafted from $1,420, engineers from $1,010/mo. ${promo.endsLabel}.`
-    : "Transparent studio rates. AI-track builds from $2,180, hand-crafted from $3,300, dedicated engineers from $2,330/mo. Fixed quote after a free call.",
+    ? ar
+      ? t(`${promo.discountLabel}: أسعار الاستوديو المخفضة أثناء عرض الربع الرابع. مشاريع مسار الذكاء الاصطناعي من $940، والمكتوبة يدوياً من $1,420، والمهندسون المخصصون من $1,010 شهرياً. ${promo.endsLabel}.`)
+      : t(`${promo.discountLabel} studio rates while the Q4 offer runs. AI-track builds from $940, hand-crafted from $1,420, engineers from $1,010/mo. ${promo.endsLabel}.`)
+    : t("Transparent studio rates. AI-track builds from $2,180, hand-crafted from $3,300, dedicated engineers from $2,330/mo. Fixed quote after a free call."),
   alternates: {
     canonical: "/pricing",
   },
@@ -70,11 +80,31 @@ export const metadata: Metadata = {
     url: `${site.url}/pricing`,
     images: defaultOgImages,
   },
-};
+  };
+}
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const { t, deep, lang, region } = await getLocalizer();
+  const currency = REGIONS[region].currency;
+  const localAddOns = deep(addOns);
+  const localIncludes = deep(everyEngagementIncludes);
+  const localNotes = deep(pricingNotes);
+  // Local-currency figures are a display conversion of the USD rate card.
+  if (region !== "intl") {
+    const info = CURRENCIES[currency];
+    const rate = info.perUsd.toFixed(info.decimals === 3 ? 3 : 2);
+    localNotes.splice(
+      1,
+      0,
+      lang === "ar"
+        ? `الأسعار المعروضة بـ${info.symbolAr} محوّلة من تعريفتنا الأساسية بالدولار الأمريكي (1 دولار ≈ ${rate} ${info.symbolAr}) ومقرّبة للتوضيح؛ والمبلغ النهائي هو ما يرد في العرض الموقّع.`
+        : `Prices shown in ${currency} are converted from our USD rate card (US$1 ≈ ${currency} ${rate}) and rounded for readability. The signed quote states the final amount.`,
+    );
+  }
+  const localFaqs = deep(pricingFaqs);
   return (
     <>
+      <TrackView event="pricing_viewed" />
       <JsonLd data={pricingJsonLd()} />
       <JsonLd data={faqJsonLd(pricingFaqs)} />
       <JsonLd
@@ -88,19 +118,20 @@ export default function PricingPage() {
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
-              <Eyebrow>Pricing</Eyebrow>
+              <Eyebrow>{t("Pricing")}</Eyebrow>
               <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-navy sm:text-5xl">
-                Choose how your software gets built
+                {t("Choose how your software gets built")}
               </h1>
               <p className="mt-4 max-w-2xl text-lg text-muted">
-                Every engagement runs on the same team and the same review gates. The only decision is whether AI
-                handles the repetitive work — which changes the timeline and the hours, not the standard.
+                {t(
+                  "Every engagement runs on the same team and the same review gates. The only decision is whether AI handles the repetitive work — which changes the timeline and the hours, not the standard.",
+                )}
               </p>
               <p className="mt-4 max-w-2xl text-base text-muted">
-                You get a fixed quote against a written scope after a free discovery call.
+                {t("You get a fixed quote against a written scope after a free discovery call.")}
               </p>
             </div>
-            <WrittenScopeVisual />
+            <WrittenScopeVisual t={t} />
           </div>
         </Container>
       </Section>
@@ -119,12 +150,12 @@ export default function PricingPage() {
 
       <Section className="pt-0 sm:pt-0 pb-8 sm:pb-10">
         <Container>
-          <Eyebrow>Included on both tracks</Eyebrow>
+          <Eyebrow>{t("Included on both tracks")}</Eyebrow>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-            Never a line item, always in the box
+            {t("Never a line item, always in the box")}
           </h2>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 reveal-kids">
-            {everyEngagementIncludes.map((item) => (
+            {localIncludes.map((item) => (
               <li
                 key={item}
                 className="flex gap-3 rounded-2xl border border-black/8 bg-white p-5 text-sm text-navy"
@@ -139,9 +170,9 @@ export default function PricingPage() {
 
       <Section className="pt-0 sm:pt-0 pb-8 sm:pb-10">
         <Container>
-          <Eyebrow>Track comparison</Eyebrow>
+          <Eyebrow>{t("Track comparison")}</Eyebrow>
           <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-            With AI or without, line by line
+            {t("With AI or without, line by line")}
           </h2>
           <TrackComparisonTable />
         </Container>
@@ -149,12 +180,12 @@ export default function PricingPage() {
 
       <Section className="pt-0 sm:pt-0 pb-8 sm:pb-10">
         <Container>
-          <Eyebrow>Add-ons & retainers</Eyebrow>
+          <Eyebrow>{t("Add-ons & retainers")}</Eyebrow>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-            Ongoing capacity, priced monthly
+            {t("Ongoing capacity, priced monthly")}
           </h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 reveal-kids">
-            {addOns.map((item) => {
+            {localAddOns.map((item) => {
               const deal = effectivePrice(item.price, item.compareAt);
               return (
                 <article key={item.title} className="rounded-[28px] border border-black/8 bg-white p-6">
@@ -176,17 +207,17 @@ export default function PricingPage() {
             })}
           </div>
           <ul className="mt-8 max-w-3xl space-y-2 text-sm text-muted">
-            {pricingNotes.map((note) => (
+            {localNotes.map((note) => (
               <li key={note}>• {note}</li>
             ))}
           </ul>
         </Container>
       </Section>
 
-      <Faq items={pricingFaqs} />
+      <Faq items={localFaqs} />
       <CtaBand
-        title="Not sure which track fits?"
-        body="Send us the scope. We will tell you honestly whether AI saves you money on this particular project — and quote both ways if it is close."
+        title={t("Not sure which track fits?")}
+        body={t("Send us the scope. We will tell you honestly whether AI saves you money on this particular project — and quote both ways if it is close.")}
       />
     </>
   );

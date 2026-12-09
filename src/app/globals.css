@@ -432,3 +432,40 @@ main h1 + p {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Arabic / right-to-left ────────────────────────────────────────
+   The layout is mostly flex and grid, which mirror on their own. These
+   rules cover what does not: the typeface, letter-spacing (which breaks
+   Arabic letter joining), physical text alignment, and directional icons. */
+html[lang="ar"] body,
+html[lang="ar"] button,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea {
+  font-family: var(--font-plex-arabic), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[dir="rtl"] * {
+  letter-spacing: normal !important;
+}
+
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+html[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+/* Arrows that point "onward" should point left in RTL. */
+html[dir="rtl"] svg.lucide-arrow-right,
+html[dir="rtl"] svg.lucide-arrow-up-right,
+html[dir="rtl"] svg.lucide-chevron-right,
+html[dir="rtl"] svg.arrow-onward {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .line-through,
+html[dir="rtl"] [dir="ltr"] {
+  unicode-bidi: plaintext;
+}

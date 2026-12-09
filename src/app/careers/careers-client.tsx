@@ -5,8 +5,10 @@ import { Container, Eyebrow, Section } from "@/components/ui/Container";
 import { LeadForm } from "@/components/LeadForm";
 import { CtaBand } from "@/components/CtaBand";
 import { jobs, jobTeams } from "@/content/jobs";
+import { useI18n } from "@/lib/i18n/client";
 
 export function CareersClient() {
+  const { t } = useI18n();
   const [team, setTeam] = useState<(typeof jobTeams)[number]>("All");
   const filtered = useMemo(
     () => (team === "All" ? jobs : jobs.filter((job) => job.team === team)),
@@ -17,18 +19,18 @@ export function CareersClient() {
     <>
       <Section className="dot-grid pb-8 sm:pb-8">
         <Container>
-          <Eyebrow>We&apos;re hiring</Eyebrow>
+          <Eyebrow>{t("We're hiring")}</Eyebrow>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-navy sm:text-5xl">
-            Build software with people who care about craft
+            {t("Build software with people who care about craft")}
           </h1>
           <p className="mt-4 max-w-2xl text-muted">
-            On-site and hybrid roles. Predictable hours. A studio that ships enterprise work without burnout theatre.
+            {t("On-site and hybrid roles. Predictable hours. A studio that ships enterprise work without burnout theatre.")}
           </p>
         </Container>
       </Section>
       <Section className="pt-0 sm:pt-0 pb-8 sm:pb-10">
         <Container>
-          <h2 className="text-2xl font-bold text-navy">How we work</h2>
+          <h2 className="text-2xl font-bold text-navy">{t("How we work")}</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 reveal-kids">
             {[
               { title: "Ship with confidence", body: "Named stages, weekly truth, and a production checklist." },
@@ -37,12 +39,12 @@ export function CareersClient() {
               { title: "Always learning", body: "Budget for tools, courses, and the next model release." },
             ].map((item) => (
               <article key={item.title} className="rounded-[28px] border border-line p-5">
-                <h3 className="font-semibold text-navy">{item.title}</h3>
-                <p className="mt-2 text-sm text-muted">{item.body}</p>
+                <h3 className="font-semibold text-navy">{t(item.title)}</h3>
+                <p className="mt-2 text-sm text-muted">{t(item.body)}</p>
               </article>
             ))}
           </div>
-          <h2 className="mt-14 text-2xl font-bold text-navy">Open roles</h2>
+          <h2 className="mt-14 text-2xl font-bold text-navy">{t("Open roles")}</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {jobTeams.map((item) => (
               <button
@@ -53,7 +55,7 @@ export function CareersClient() {
                   team === item ? "bg-navy text-white" : "border border-line text-muted"
                 }`}
               >
-                {item}
+                {t(item)}
               </button>
             ))}
           </div>
@@ -62,20 +64,20 @@ export function CareersClient() {
               <article key={job.slug} className="rounded-[28px] border border-line p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-lg font-semibold text-navy">{job.title}</h3>
+                    <h3 className="text-lg font-semibold text-navy">{t(job.title)}</h3>
                     <p className="mt-1 text-sm text-muted">
-                      {job.team} · {job.type} · {job.location} · {job.experience}
+                      {t(job.team)} · {t(job.type)} · {t(job.location)} · {t(job.experience)}
                     </p>
                   </div>
                   <a href="#apply" className="inline-flex min-h-11 items-center text-sm font-medium text-accent">
-                    Apply
+                    {t("Apply")}
                   </a>
                 </div>
-                <p className="mt-3 text-sm text-muted">{job.summary}</p>
+                <p className="mt-3 text-sm text-muted">{t(job.summary)}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {job.skills.map((skill) => (
                     <span key={skill} className="rounded-full bg-paper px-2 py-1 text-xs">
-                      {skill}
+                      {t(skill)}
                     </span>
                   ))}
                 </div>

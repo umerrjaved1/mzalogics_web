@@ -7,6 +7,7 @@ import { AiDelivery } from "@/components/home/AiDelivery";
 import { JsonLd } from "@/components/JsonLd";
 import { services } from "@/content/services";
 import { engagementModels, engagementNote } from "@/content/engagement";
+import { getLocalizer } from "@/lib/i18n/server";
 import { servicesJsonLd } from "@/lib/jsonld";
 
 import { site } from "@/lib/site";
@@ -32,7 +33,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SolutionsPage() {
+export default async function SolutionsPage() {
+  const { t, deep } = await getLocalizer();
+  const models = deep(engagementModels);
   return (
     <>
       <JsonLd data={servicesJsonLd()} />
@@ -51,7 +54,7 @@ export default function SolutionsPage() {
       <Section className="pt-0 sm:pt-0 pb-8 sm:pb-10">
         <Container>
           <div className="grid gap-4 lg:grid-cols-3 reveal-kids">
-            {engagementModels.map((model) => (
+            {models.map((model) => (
               <article key={model.title} className="card-lift rounded-[28px] border border-line bg-white p-6 shadow-sm">
                 <h2 className="text-lg font-bold text-navy">{model.title}</h2>
                 <p className="mt-2 text-base leading-relaxed text-muted">{model.body}</p>
@@ -64,9 +67,9 @@ export default function SolutionsPage() {
             ))}
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <p className="max-w-2xl text-sm text-muted">{engagementNote}</p>
+            <p className="max-w-2xl text-sm text-muted">{t(engagementNote)}</p>
             <Link href="/pricing" className="inline-flex min-h-11 items-center text-sm font-medium text-navy hover:underline">
-              See full pricing for both tracks →
+              {t("See full pricing for both tracks →")}
             </Link>
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 reveal-kids">

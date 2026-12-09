@@ -10,34 +10,30 @@ import { Parallax } from "@/components/ui/Parallax";
 import { BookCallButton } from "@/components/conversion/BookCallButton";
 import { site } from "@/lib/site";
 import { resolveLocal } from "@/lib/media";
+import { topWork } from "@/content/work-picks";
+import { getLocalizer } from "@/lib/i18n/server";
 
-/* Real project graphics. Ordered back-to-front, so the last card sits on top. */
-const heroApps = [
-  {
-    slug: "flight-tracker",
-    title: "Flight Tracker — Android app by MZA Logics",
-    eyebrow: "Android",
-  },
-  {
-    slug: "ecommerce-data-aggregator",
-    title: "E-commerce data aggregator — web platform by MZA Logics",
-    eyebrow: "Web platform",
-  },
-  {
-    slug: "picsgen-ai-art-photo-editor",
-    title: "PicsGen AI photo editor — Android app by MZA Logics",
-    eyebrow: "AI app",
-  },
-];
-
+/* Real project graphics from the strongest work: the best-looking site, the
+   most downloaded app and the most downloaded AI app (see work-picks.ts).
+   Ordered back-to-front, so the last card sits on top. */
 function heroShots(): HeroShot[] {
-  return heroApps.flatMap((app) => {
-    const src = resolveLocal(`/media/work/${app.slug}.jpg`);
-    return src ? [{ src, alt: app.title, href: `/work/${app.slug}`, eyebrow: app.eyebrow }] : [];
+  const top = topWork();
+  const site = top.site(0);
+  const app = top.otherApp(0);
+  const ai = top.aiApp(0);
+  const heroApps = [
+    { slug: site.slug, title: `${site.title} — website by MZA Logics`, eyebrow: "Web platform" },
+    { slug: app.slug, title: `${app.title} — Android app by MZA Logics`, eyebrow: "Android" },
+    { slug: ai.slug, title: `${ai.title} — AI app by MZA Logics`, eyebrow: "AI app" },
+  ];
+  return heroApps.flatMap((item) => {
+    const src = resolveLocal(`/media/work/${item.slug}.jpg`);
+    return src ? [{ src, alt: item.title, href: `/work/${item.slug}`, eyebrow: item.eyebrow }] : [];
   });
 }
 
-export function Hero() {
+export async function Hero() {
+  const { t } = await getLocalizer();
   return (
     <section className="home-hero relative overflow-hidden pt-10 pb-16 lg:pt-14 lg:pb-24">
       <Parallax
@@ -55,41 +51,35 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            {site.availability}
+            {t(site.availability)}
           </p>
 
           <h1 className="rise-in mt-6 max-w-3xl text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-navy sm:text-5xl lg:text-[52px] lg:leading-[1.06] xl:text-[60px]">
-            Ship your app, web platform, or AI feature{" "}
-            <span className="hero-accent">
-              in weeks
-              <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden>
-                <path d="M3 8 C 45 2, 95 2, 197 6" pathLength={1} vectorEffect="non-scaling-stroke" />
-              </svg>
-            </span>
+            {t("Engineering Digital Products That Move Businesses Forward.")}
           </h1>
 
           <p className="rise-in rise-in-1 mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-            MZA Logics is a software development agency building mobile apps, web applications,
-            and AI-powered solutions — with defined scopes, transparent delivery, and code
-            ownership from day one.
+            {t(
+              "From mobile applications and SaaS platforms to AI-powered products and intelligent automation, MZA Logics helps businesses turn complex ideas into reliable software.",
+            )}
           </p>
 
           <div className="rise-in rise-in-2 mt-8 flex flex-wrap items-center gap-4">
             <MagneticButton>
               <BookCallButton
                 className="h-12 px-6 text-base font-semibold shadow-lg shadow-navy/15"
-                aria-label="Book a discovery call"
+                aria-label={t("Discuss Your Project")}
               >
-                Book a discovery call
+                {t("Discuss Your Project")}
                 <ArrowDisc />
               </BookCallButton>
             </MagneticButton>
             <Link
               href="/work"
-              aria-label="See the work"
+              aria-label={t("Explore Our Work")}
               className="group inline-flex h-12 items-center gap-2 rounded-full border border-black/10 bg-white px-5 text-base font-semibold text-navy shadow-sm"
             >
-              See the work
+              {t("Explore Our Work")}
               <span className="grid h-7 w-7 place-items-center rounded-full bg-black/5 transition-transform group-hover:translate-x-1">
                 <ArrowRight size={14} aria-hidden />
               </span>
@@ -101,7 +91,7 @@ export function Hero() {
               as a gimmick. */}
           <dl className="rise-in rise-in-3 mt-10 grid w-full max-w-lg grid-cols-3 divide-x divide-black/10 border-t border-black/10 pt-6">
             {[
-              { label: "Products shipped", value: site.customers, count: true },
+              { label: "Focused services", value: "7", count: false },
               { label: "Building since", value: site.founded, count: false },
               { label: "Reply within", value: "24h", count: false },
             ].map((stat, i) => (
@@ -109,7 +99,7 @@ export function Hero() {
                 <dd className="text-2xl font-bold tracking-tight tabular-nums text-navy sm:text-3xl">
                   {stat.count ? <Counter value={stat.value} /> : stat.value}
                 </dd>
-                <dt className="mt-1 text-xs font-medium text-muted sm:text-[13px]">{stat.label}</dt>
+                <dt className="mt-1 text-xs font-medium text-muted sm:text-[13px]">{t(stat.label)}</dt>
               </div>
             ))}
           </dl>

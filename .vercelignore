@@ -1,0 +1,23 @@
+# The Vercel CLI uploads the working folder, and it does not read .gitignore.
+# Keep anything private or local out of the upload.
+
+# Raw CVs and personal details used to write team content
+/Data
+
+# Secrets — set these in the Vercel project settings instead
+.env*
+!.env.example
+
+# Local build output and tooling
+/node_modules
+/.next
+/out
+/coverage
+*.tsbuildinfo
+/.claude
+
+# Internal marketing material and reports
+/docs
+/social
+/MzaLogicsMarketing
+/*PLAYBOOK*.md

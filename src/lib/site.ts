@@ -3,12 +3,12 @@ import { team } from "@/content/team";
 export const site = {
   name: "MZA Logics",
   legalName: "MZA Logics",
-  tagline: "Mobile apps, web platforms, and AI features — built by senior engineers in Lahore.",
+  tagline: "Mobile apps, web platforms, and AI features — built by senior engineers.",
   headline: "Custom Software, Built for the Way You Work",
   description:
-    "Senior software studio in Lahore building mobile apps, web platforms, and AI features. Fixed written scope; your code and IP from day one.",
+    "Software engineering and AI product partner building mobile apps, web platforms, SaaS and AI features. Written scope before build; your code and IP from day one.",
   shortDescription:
-    "Software studio in Lahore engineering mobile apps, web platforms, and AI systems built around your business.",
+    "Software engineering partner building mobile apps, web platforms, and AI systems around your business.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mzalogics.com",
   email: "mzalogics@gmail.com",
   careersEmail: "mzalogics@gmail.com",
@@ -60,8 +60,8 @@ export type NavChild = { href: string; label: string; note: string };
 export type NavItem = { href: string; label: string; children?: readonly NavChild[] };
 
 /**
- * The seven practices plus the two engagement offers that used to be
- * reachable only from the footer.
+ * The seven practices plus the two engagement offers. The old thirteen
+ * /services pages redirect here (see next.config.ts).
  */
 export const solutionsMenu: readonly NavChild[] = [
   { href: "/solutions/app-development", label: "Mobile app development", note: "iOS and Android, native or Flutter" },
@@ -107,6 +107,10 @@ export const footerNav = {
     { href: "/pricing", label: "Pricing & plans" },
     { href: "/faq", label: "FAQ" },
     { href: "/talent", label: "Hire our engineers" },
+    { href: "/partners", label: "Agency partnerships" },
+    { href: "/markets/uae", label: "UAE" },
+    { href: "/markets/saudi-arabia", label: "Saudi Arabia" },
+    { href: "/markets/uk", label: "United Kingdom" },
     { href: "/rescue", label: "Project rescue" },
     { href: "/insights", label: "Insights" },
     { href: "/contact#book-call", label: "Book a call" },
@@ -114,7 +118,7 @@ export const footerNav = {
 } as const;
 
 export const metrics = [
-  { value: site.customers, label: "Products shipped" },
+  { value: "7", label: "Focused services" },
   ...(site.showTeam ? [{ value: site.teamSize, label: "Named specialists" }] : []),
   { value: site.founded, label: "Established" },
   { value: "2 tracks", label: "AI-driven or hand-crafted" },

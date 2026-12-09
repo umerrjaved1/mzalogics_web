@@ -6,7 +6,7 @@ import { forwardToWebhook, logLead } from "@/lib/lead-store";
 import { checkUpload, safeFilename } from "@/lib/uploads";
 import { site } from "@/lib/site";
 
-const kinds: FormKind[] = ["contact", "talent", "rescue", "career", "estimate"];
+const kinds: FormKind[] = ["contact", "talent", "rescue", "career", "estimate", "partner"];
 
 /** An estimate capture is intentionally lighter than a full brief. */
 const MIN_MESSAGE_LENGTH: Record<string, number> = { estimate: 0 };
@@ -106,6 +106,9 @@ export async function POST(request: Request) {
     email,
     phone: body.phone ?? "",
     company: body.company ?? "",
+    country: body.country ?? "",
+    contactPreference: body.contactPreference ?? "",
+    consent: body.consent ? "yes" : "",
     role: body.role ?? "",
     stack: body.stack ?? "",
     budget: body.budget ?? "",
@@ -125,6 +128,9 @@ export async function POST(request: Request) {
     `Email: ${record.email}`,
     `Phone: ${record.phone}`,
     `Company: ${record.company}`,
+    `Country: ${record.country}`,
+    `Preferred contact: ${record.contactPreference}`,
+    `Consent to be contacted: ${record.consent || "not given"}`,
     `Role: ${record.role}`,
     `Stack: ${record.stack}`,
     `Budget: ${record.budget}`,

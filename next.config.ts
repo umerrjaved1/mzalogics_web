@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { retiredServices } from "./src/content/retired-services";
 
 /**
  * The booking calendar is embedded in an iframe on /contact. CSP resolves
@@ -25,6 +26,14 @@ const nextConfig: NextConfig = {
       { source: "/ai", destination: "/solutions/ai-development", permanent: true },
       { source: "/plans", destination: "/pricing", permanent: true },
       { source: "/about/team", destination: "/team", permanent: true },
+      // The thirteen /services pages were folded into the seven /solutions practices.
+      ...Object.entries(retiredServices).map(([slug, practice]) => ({
+        source: `/services/${slug}`,
+        destination: practice,
+        permanent: true,
+      })),
+      { source: "/services", destination: "/solutions", permanent: true },
+      { source: "/services/:path*", destination: "/solutions", permanent: true },
     ];
   },
   poweredByHeader: false,
@@ -42,17 +51,23 @@ const nextConfig: NextConfig = {
         key: "Content-Security-Policy",
         value: [
           "default-src 'self'",
-          "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io",
+          "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io https://www.googletagmanager.com",
           "style-src 'self' 'unsafe-inline'",
-          "img-src 'self' data: blob:",
+          "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
           "font-src 'self' data:",
-          "connect-src 'self' https://plausible.io",
+          "connect-src 'self' https://plausible.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
           `frame-src 'self'${frameOrigin ? ` ${frameOrigin}` : ""}`,
           "frame-ancestors 'self'",
           "base-uri 'self'",
           "form-action 'self'",
         ].join("; "),
       });
+    }
+
+    // Preview deployments (including the staging subdomain) must never be
+    // indexed: they duplicate the main site. Production is unaffected.
+    if (process.env.VERCEL_ENV === "preview") {
+      headers.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
     }
 
     return [{ source: "/(.*)", headers }];

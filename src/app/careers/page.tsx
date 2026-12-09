@@ -8,7 +8,7 @@ import { defaultOgImages } from "@/lib/og";
 export const metadata: Metadata = {
   title: "Careers: Engineering Roles in Lahore",
   description:
-    "Open engineering, design, QA, and delivery roles at MZA Logics in Lahore. Work on production software and AI systems with senior engineers, clear review gates, and no bait-and-switch staffing.",
+    "Open engineering, design, QA and delivery roles at MZA Logics in Lahore. Build production software and AI systems with senior engineers and clear review gates.",
   alternates: {
     canonical: "/careers",
   },

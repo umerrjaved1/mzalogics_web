@@ -3,6 +3,7 @@ import { Container, Eyebrow, Section } from "@/components/ui/Container";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { allFaqs, faqGroups } from "@/content/faqs";
+import { getLocalizer } from "@/lib/i18n/server";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import { defaultOgImages } from "@/lib/og";
@@ -23,7 +24,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const { t, deep } = await getLocalizer();
+  const groups = deep(faqGroups);
   return (
     <>
       <JsonLd data={faqJsonLd(allFaqs)} />
@@ -36,21 +39,21 @@ export default function FaqPage() {
 
       <Section className="pb-8 sm:pb-8">
         <Container>
-          <Eyebrow>FAQ</Eyebrow>
+          <Eyebrow>{t("FAQ")}</Eyebrow>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-navy sm:text-5xl">
-            Questions clients ask before signing
+            {t("Questions clients ask before signing")}
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">
-            If yours is not here, email{" "}
+            {t("If yours is not here, email")}{" "}
             <a href={`mailto:${site.email}`} className="font-medium text-navy hover:underline">
               {site.email}
             </a>{" "}
-            or WhatsApp {site.phoneDisplay}. {site.responseTime}
+            {t("or WhatsApp")} <bdi dir="ltr">{site.phoneDisplay}</bdi>. {t(site.responseTime)}
           </p>
         </Container>
       </Section>
 
-      {faqGroups.map((group) => (
+      {groups.map((group) => (
         <Section key={group.title} className="pt-0 sm:pt-0 pb-8 sm:pb-10">
           <Container className="grid gap-8 lg:grid-cols-[0.6fr_1.4fr]">
             <h2 className="text-2xl font-bold text-navy">{group.title}</h2>

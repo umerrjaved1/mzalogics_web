@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingSocial } from "@/components/layout/FloatingSocial";
@@ -8,11 +8,20 @@ import { MotionProvider } from "@/components/MotionProvider";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { Analytics } from "@/components/Analytics";
 import { site } from "@/lib/site";
+import { getI18n } from "@/lib/i18n/server";
+import { I18nProvider } from "@/lib/i18n/client";
+import { dirFor, localize } from "@/lib/i18n/localize";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
+  weight: ["400", "600", "700"],
+});
+
+const plexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-plex-arabic",
+  subsets: ["arabic"],
   weight: ["400", "600", "700"],
 });
 
@@ -35,7 +44,6 @@ export const metadata: Metadata = {
   },
   keywords: [
     "custom software development",
-    "mobile app development Lahore",
     "AI software engineering",
     "Next.js development studio",
   ],
@@ -80,12 +88,19 @@ export const viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { lang, region } = await getI18n();
   return (
-    <html lang="en" className={`${jakarta.variable} h-full antialiased`} data-scroll-behavior="smooth">
+    <html
+      lang={lang}
+      dir={dirFor(lang)}
+      className={`${jakarta.variable} ${plexArabic.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+    >
       <body className="site-grid min-h-full flex flex-col font-sans">
+        <I18nProvider lang={lang} region={region}>
         <a href="#main" className="skip-link">
-          Skip to content
+          {localize("Skip to content", { lang, region })}
         </a>
         <MotionProvider>
           <ScrollProgress />
@@ -98,6 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <LeadDock />
           <Analytics />
         </MotionProvider>
+        </I18nProvider>
       </body>
     </html>
   );

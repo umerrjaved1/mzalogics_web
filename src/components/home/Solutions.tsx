@@ -2,72 +2,88 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container, Eyebrow, Section } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { BrowserFrame, CloudMapScreen, MvpStoryboard } from "@/components/ui/DeviceMockup";
+import { CloudMapScreen } from "@/components/ui/DeviceMockup";
+import { getLocalizer } from "@/lib/i18n/server";
+import { practiceProjects, topWork } from "@/content/work-picks";
 
-const scenes = [
+/** A real project image for a category card; the same rankings as the Work page. */
+function projectImage(slug: string, alt: string) {
+  // eslint-disable-next-line @next/next/no-img-element -- same plain-img convention as the rest of the site
+  return <img src={`/media/work/${slug}.jpg`} loading="lazy" decoding="async" alt={alt} className="aspect-video w-full bg-[#f4f6f8] object-contain object-center" />;
+}
+
+/* The category cards use the second-best pick of each kind (index 1), because
+   the hero already shows the best (index 0). See work-picks.ts. */
+function buildScenes() {
+  const top = topWork();
+  const app = top.otherApp(1);
+  const site = top.site(1);
+  const ai = top.aiApp(1);
+  const mvp = practiceProjects("mvp-prototyping")[0];
+  return [
   {
     href: "/solutions/app-development",
     title: "Mobile apps",
-    caption: "35 of our apps are live on Google Play.",
-    // eslint-disable-next-line @next/next/no-img-element -- same plain-img convention as the rest of the site
-    visual: <img src="/media/work/arabic-keyboard.jpg" loading="lazy" decoding="async" alt="Arabic Keyboard app for Android, built by MZA Logics" className="aspect-video w-full bg-[#f4f6f8] object-contain object-center" />,
+    caption: "40 of our apps are live on Google Play.",
+    visual: projectImage(app.slug, `${app.title} app for Android, built by MZA Logics`),
   },
   {
     href: "/solutions/web-platforms",
     title: "Web platforms",
     caption: "Dashboards and stores your team runs all day.",
-    // eslint-disable-next-line @next/next/no-img-element -- same plain-img convention as the rest of the site
-    visual: <img src="/media/work/afzalmart.jpg" loading="lazy" decoding="async" alt="Afzalmart Shopify store, built by MZA Logics" className="aspect-video w-full bg-[#f4f6f8] object-contain object-center" />,
+    visual: projectImage(site.slug, `${site.title} website, built by MZA Logics`),
   },
   {
     href: "/solutions/ai-development",
     title: "AI in the product",
     caption: "Answers with citations, a human on doubt.",
-    // eslint-disable-next-line @next/next/no-img-element -- same plain-img convention as the rest of the site
-    visual: <img src="/media/work/picsgen-ai-art-photo-editor.jpg" loading="lazy" decoding="async" alt="PicsGen AI photo editor app, built by MZA Logics" className="aspect-video w-full bg-[#f4f6f8] object-contain object-center" />,
+    visual: projectImage(ai.slug, `${ai.title} AI app, built by MZA Logics`),
   },
   {
     href: "/solutions/mvp-prototyping",
-    title: "MVP in 2–4 weeks",
+    title: "MVP from a written spec",
     caption: "Spec, build, launch — one fixed price.",
-    visual: (
-      <BrowserFrame url="pilot.mzalogics.com">
-        <MvpStoryboard />
-      </BrowserFrame>
-    ),
+    // A real MVP we shipped (the best-looking one), not a drawn storyboard.
+    visual: projectImage(mvp.slug, `${mvp.title} product, built by MZA Logics`),
   },
   {
     href: "/solutions/cloud",
     title: "Cloud & SLA",
     caption: "Regions live. Rollback ready.",
+    // No published project documents ops work, so this one stays an illustration.
+    // It is boxed to the same 16:9 as the project images so the cards line up.
     visual: (
-      <BrowserFrame url="status.client.app">
+      <div className="aspect-video w-full overflow-hidden bg-[#0c0824]">
         <CloudMapScreen />
-      </BrowserFrame>
+      </div>
     ),
   },
-];
+  ];
+}
 
-export function Solutions() {
+export async function Solutions() {
+  const { t } = await getLocalizer();
+  const scenes = buildScenes();
   return (
     <Section id="solutions" className="section-tint pt-16 pb-16 sm:pt-24 sm:pb-24">
       <Container>
         <Reveal className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <Eyebrow>What we build</Eyebrow>
+            <Eyebrow>{t("What we build")}</Eyebrow>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-              Apps, platforms, and AI — shipped in weeks
+              {t("Apps, platforms, and AI — built to a written scope")}
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Mobile apps, web platforms, AI features, MVPs, and the cloud they run on. Open any one
-              to see what you get, how long it takes, and what it costs.
+              {t(
+                "Mobile apps, web platforms, AI features, MVPs, and the cloud they run on. Open any one to see what you get, how it is delivered, and what it costs.",
+              )}
             </p>
           </div>
           <Link
             href="/solutions"
             className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-5 py-2.5 text-base font-semibold text-navy"
           >
-            All practices
+            {t("All solutions")}
             <ArrowUpRight size={16} aria-hidden />
           </Link>
         </Reveal>
@@ -88,8 +104,8 @@ export function Solutions() {
               <div className="media-zoom bg-paper">{scene.visual}</div>
               <div className="flex flex-1 items-center justify-between gap-4 p-5 lg:p-6">
                 <div className="min-w-0">
-                  <h3 className="text-lg font-bold text-navy sm:text-xl">{scene.title}</h3>
-                  <p className="mt-1 text-sm text-muted sm:text-base">{scene.caption}</p>
+                  <h3 className="text-lg font-bold text-navy sm:text-xl">{t(scene.title)}</h3>
+                  <p className="mt-1 text-sm text-muted sm:text-base">{t(scene.caption)}</p>
                 </div>
                 <span
                   className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-black/5 text-navy transition duration-300 group-hover:bg-navy group-hover:text-white"

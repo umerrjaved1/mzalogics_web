@@ -24,18 +24,19 @@ import { Avatar } from "@/components/ui/Avatar";
 import { hasPublicFile, teamPhotos } from "@/lib/media";
 import { StudioBoard } from "@/components/about/StudioBoard";
 import { defaultOgImages } from "@/lib/og";
+import { getLocalizer } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
-  title: "About: A Software Development Studio in Lahore",
+  title: "About: A Software Engineering and AI Product Studio",
   description:
-    "A software development studio in Lahore, building digital products for businesses worldwide since 2021 — mobile apps, web platforms and AI features, with a written scope and your IP.",
+    "A software engineering and AI product studio building mobile apps, web platforms and AI features for businesses worldwide since 2021. Written scope; your IP.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About MZA Logics | Software Development Studio in Lahore",
+    title: "About MZA Logics | Software Engineering and AI Product Studio",
     description:
-      "A software development studio in Lahore, building digital products for businesses worldwide.",
+      "A software engineering and AI product development studio building digital products for businesses worldwide.",
     url: `${site.url}/about`,
     images: defaultOgImages,
   },
@@ -63,7 +64,8 @@ const commitments = [
 /** Icons for the procurement answers, in the order they appear in @/content/tech. */
 const trustIcons = [FileSignature, ShieldCheck, Lock, LifeBuoy] as const;
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { t } = await getLocalizer();
   // Only REAL studio photographs are used here — never the "SAMPLE IMAGE"
   // stand-ins, which made the page look finished locally and empty live.
   // Until real ones exist the hero shows a board built from shipped work.
@@ -82,25 +84,23 @@ export default function AboutPage() {
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
-              <Eyebrow>About</Eyebrow>
+              <Eyebrow>{t("About")}</Eyebrow>
               <h1 className="mt-3 text-4xl font-bold leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-[50px]">
-                A software development studio in Lahore, building digital products for businesses worldwide.
+                {t("A software engineering and AI product studio, building digital products for businesses worldwide.")}
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-                We build mobile apps, web platforms, and AI features for growing businesses — designed
-                around how your company already operates, not forced into a template. You work with the
-                engineers directly, and you own everything we make.
+                {t("We build mobile apps, web platforms, and AI features for growing businesses — designed around how your company already operates, not forced into a template. You work with the engineers directly, and you own everything we make.")}
               </p>
               <div className="rise-in rise-in-2 mt-8 flex flex-wrap items-center gap-3">
-                <BookCallButton className="h-12 pl-5 text-base font-semibold" aria-label="Book a discovery call">
-                  Book a discovery call
+                <BookCallButton className="h-12 pl-5 text-base font-semibold" aria-label={t("Book a discovery call")}>
+                  {t("Book a discovery call")}
                   <ArrowDisc />
                 </BookCallButton>
                 <Link
                   href="/work"
                   className="group inline-flex h-12 items-center gap-2 rounded-full border border-black/10 bg-white px-5 text-base font-semibold text-navy shadow-sm"
                 >
-                  See the work
+                  {t("See the work")}
                   <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -110,7 +110,7 @@ export default function AboutPage() {
                 <MediaImg
                   local={heroPhoto}
                   fallback={heroPhoto}
-                  alt="MZA Logics studio in DHA Lahore"
+                  alt={t("The MZA Logics studio")}
                   className="h-64 w-full sm:h-80"
                 />
               </div>
@@ -133,8 +133,8 @@ export default function AboutPage() {
           <dl className="mt-12 grid grid-cols-2 gap-y-6 rounded-[28px] border border-black/8 bg-white py-6 shadow-sm sm:grid-cols-4 sm:divide-x sm:divide-black/8">
             {[...metrics, { value: String(storeApps), label: "Apps on Google Play" }].map((item) => (
               <div key={item.label} className="flex flex-col-reverse px-6">
-                <dt className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">{item.label}</dt>
-                <dd className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">{item.value}</dd>
+                <dt className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">{t(item.label)}</dt>
+                <dd className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">{t(item.value)}</dd>
               </div>
             ))}
           </dl>
@@ -145,24 +145,24 @@ export default function AboutPage() {
       <Section className="pb-8 sm:pb-12">
         <Container className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
-            <Eyebrow>Our story</Eyebrow>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">Why we exist</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">{foundation}</p>
-            <h3 className="mt-10 text-xl font-bold text-navy">How we decide</h3>
-            <p className="mt-3 text-base leading-relaxed text-muted">{philosophy}</p>
+            <Eyebrow>{t("Our story")}</Eyebrow>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">{t("Why we exist")}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{t(foundation)}</p>
+            <h3 className="mt-10 text-xl font-bold text-navy">{t("How we decide")}</h3>
+            <p className="mt-3 text-base leading-relaxed text-muted">{t(philosophy)}</p>
           </div>
           <aside className="self-start rounded-[28px] border border-black/8 bg-white p-7 shadow-sm sm:p-8">
-            <h3 className="text-lg font-bold text-navy">What we build</h3>
+            <h3 className="text-lg font-bold text-navy">{t("What we build")}</h3>
             <ul className="mt-5 space-y-3">
               {expertise.map((item) => (
                 <li key={item} className="flex gap-3 text-base text-navy">
                   <CheckCircle2 size={18} aria-hidden className="mt-0.5 shrink-0 text-emerald-600" />
-                  {item}
+                  {t(item)}
                 </li>
               ))}
             </ul>
             <p className="mt-6 border-t border-black/8 pt-5 text-sm leading-relaxed text-muted">
-              We pick the stack that fits your product and your team&apos;s skills — never the other way around.
+              {t("We pick the stack that fits your product and your team's skills — never the other way around.")}
             </p>
           </aside>
         </Container>
@@ -175,18 +175,18 @@ export default function AboutPage() {
       <Section className="section-tint pt-16 pb-16 sm:pt-24 sm:pb-24">
         <Container className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <Eyebrow>How we work</Eyebrow>
+            <Eyebrow>{t("How we work")}</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-navy sm:text-[42px]">
-              Four commitments every project runs on
+              {t("Four commitments every project runs on")}
             </h2>
             <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-              These are written into every scope we sign — not aspirations, but terms you can hold us to.
+              {t("These are written into every scope we sign — not aspirations, but terms you can hold us to.")}
             </p>
             <Link
-              href="/solutions#how-we-build"
+              href="/solutions"
               className="group mt-8 inline-flex items-center gap-2 border-b border-navy/30 pb-1 text-sm font-semibold text-navy transition hover:border-navy"
             >
-              See how a project runs, week by week
+              {t("See how a project runs")}
               <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -200,8 +200,8 @@ export default function AboutPage() {
                 <span className="block text-[44px] font-light leading-none tracking-tight text-navy/20 tabular-nums transition-colors duration-500 group-hover:text-emerald-600">
                   0{index + 1}
                 </span>
-                <h3 className="mt-6 text-xl font-bold tracking-tight text-navy">{title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-muted">{body}</p>
+                <h3 className="mt-6 text-xl font-bold tracking-tight text-navy">{t(title)}</h3>
+                <p className="mt-3 text-base leading-relaxed text-muted">{t(body)}</p>
               </li>
             ))}
           </ol>
@@ -217,28 +217,28 @@ export default function AboutPage() {
           >
             <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-2">Why teams choose us</p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-2">{t("Why teams choose us")}</p>
                 <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-                  The reasons buyers give us when they sign
+                  {t("The reasons buyers give us when they sign")}
                 </h2>
                 <ul className="mt-8 space-y-4">
                   {whyChoose.map((item) => (
                     <li key={item} className="flex gap-3 text-base leading-relaxed text-white/85">
                       <CheckCircle2 size={19} aria-hidden className="mt-0.5 shrink-0 text-accent-2" />
-                      {item}
+                      {t(item)}
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">What you can hold us to</p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">{t("What you can hold us to")}</p>
                 <ol className="mt-5 divide-y divide-white/10 border-y border-white/10">
                   {values.map((value, index) => (
                     <li key={value.title} className="grid grid-cols-[2.5rem_1fr] gap-x-3 py-5">
                       <span className="text-sm font-bold text-accent-2">0{index + 1}</span>
                       <div>
-                        <h3 className="font-bold text-white">{value.title}</h3>
-                        <p className="mt-1 text-sm leading-relaxed text-white/65">{value.body}</p>
+                        <h3 className="font-bold text-white">{t(value.title)}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-white/65">{t(value.body)}</p>
                       </div>
                     </li>
                   ))}
@@ -252,8 +252,8 @@ export default function AboutPage() {
       {/* ─── People ───────────────────────────────────────────────────── */}
       <Section className="pb-8 sm:pb-12">
         <Container>
-          <Eyebrow>Leadership</Eyebrow>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">Who you talk to first</h2>
+          <Eyebrow>{t("Leadership")}</Eyebrow>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">{t("Who you talk to first")}</h2>
           {/* One founder, so one full-width card with the facts from the
               roster rather than a lone card beside an empty column. */}
           <div className="mt-8 space-y-4">
@@ -273,13 +273,13 @@ export default function AboutPage() {
                 ) : null}
                 <div className="min-w-0">
                   <h3 className="text-xl font-bold text-navy">{person.name}</h3>
-                  <p className="text-sm font-medium text-muted">{founder?.role ?? person.role}</p>
-                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">{person.bio}</p>
+                  <p className="text-sm font-medium text-muted">{t(founder?.role ?? person.role)}</p>
+                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">{t(person.bio)}</p>
                   {founder ? (
                     <div className="mt-5 flex flex-wrap gap-1.5">
                       {founder.skills.slice(0, 8).map((skill) => (
                         <span key={skill} className="rounded-full bg-paper px-2.5 py-1 text-xs text-muted">
-                          {skill}
+                          {t(skill)}
                         </span>
                       ))}
                     </div>
@@ -289,17 +289,17 @@ export default function AboutPage() {
                   <dl className="grid grid-cols-2 gap-4 text-sm lg:w-56 lg:grid-cols-1">
                     {founder.experience ? (
                       <div>
-                        <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Experience</dt>
-                        <dd className="mt-1 font-bold text-navy">{founder.experience}</dd>
+                        <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{t("Experience")}</dt>
+                        <dd className="mt-1 font-bold text-navy">{t(founder.experience)}</dd>
                       </div>
                     ) : null}
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Focus</dt>
-                      <dd className="mt-1 font-semibold text-navy">{founder.focus}</dd>
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{t("Focus")}</dt>
+                      <dd className="mt-1 font-semibold text-navy">{t(founder.focus)}</dd>
                     </div>
                     {founder.links?.linkedin ? (
                       <div>
-                        <dt className="sr-only">Profile</dt>
+                        <dt className="sr-only">{t("Profile")}</dt>
                         <dd>
                           <a
                             href={founder.links.linkedin}
@@ -321,9 +321,9 @@ export default function AboutPage() {
           {site.showTeam && (
             <>
               <div className="mt-14 flex flex-wrap items-end justify-between gap-4">
-                <h2 className="text-2xl font-bold text-navy">The team</h2>
+                <h2 className="text-2xl font-bold text-navy">{t("The team")}</h2>
                 <Link href="/team" className="text-sm font-medium text-navy hover:underline">
-                  See the full team →
+                  {t("See the full team")} →
                 </Link>
               </div>
               <div className="mt-6">
@@ -337,8 +337,8 @@ export default function AboutPage() {
       {/* ─── Timeline ─────────────────────────────────────────────────── */}
       <Section className="pb-8 sm:pb-12">
         <Container>
-          <Eyebrow>Since {site.founded}</Eyebrow>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">How we got here</h2>
+          <Eyebrow>{t("Since")} {site.founded}</Eyebrow>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">{t("How we got here")}</h2>
           {/* Vertical on phones, a left-to-right track from lg up. */}
           <ol className="relative mt-10 grid gap-8 border-l border-line pl-6 lg:grid-cols-5 lg:gap-5 lg:border-l-0 lg:pl-0 reveal-kids">
             <span
@@ -349,8 +349,8 @@ export default function AboutPage() {
               <li key={entry.year} className="relative">
                 <span className="absolute -left-[31px] top-1 h-3.5 w-3.5 rounded-full border-[3px] border-paper bg-accent-2 shadow-[0_0_0_1px_rgba(9,6,26,0.1)] lg:static lg:block" />
                 <p className="text-sm font-extrabold tracking-wide text-emerald-700 lg:mt-5">{entry.year}</p>
-                <h3 className="mt-1 font-bold text-navy">{entry.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{entry.body}</p>
+                <h3 className="mt-1 font-bold text-navy">{t(entry.title)}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(entry.body)}</p>
               </li>
             ))}
           </ol>
@@ -363,20 +363,19 @@ export default function AboutPage() {
           {/* The intro sits in the grid's first cell: 1 + 7 groups = two full rows of four. */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 reveal-kids">
             <div className="flex flex-col justify-center p-2 sm:col-span-2 lg:col-span-1">
-              <Eyebrow>Stack</Eyebrow>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy">Technologies we work in</h2>
+              <Eyebrow>{t("Stack")}</Eyebrow>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy">{t("Technologies we work in")}</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                We are technology-agnostic and pick the stack that fits the product — this is what is
-                already in the building.
+                {t("We are technology-agnostic and pick the stack that fits the product — this is what is already in the building.")}
               </p>
             </div>
             {techStack.map((group) => (
               <article key={group.group} className="card-lift rounded-[24px] border border-line bg-white p-6">
-                <h3 className="text-sm font-bold text-navy">{group.group}</h3>
+                <h3 className="text-sm font-bold text-navy">{t(group.group)}</h3>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {group.items.map((item) => (
                     <span key={item} className="rounded-full bg-paper px-2.5 py-1 text-xs font-medium text-muted">
-                      {item}
+                      {t(item)}
                     </span>
                   ))}
                 </div>
@@ -391,13 +390,13 @@ export default function AboutPage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Working with us</Eyebrow>
+              <Eyebrow>{t("Working with us")}</Eyebrow>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-                What procurement asks, answered
+                {t("What procurement asks, answered")}
               </h2>
             </div>
             <Button href="/pricing">
-              See plans and pricing
+              {t("See plans and pricing")}
               <ArrowDisc />
             </Button>
           </div>
@@ -409,8 +408,8 @@ export default function AboutPage() {
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-700">
                     <Icon size={19} aria-hidden />
                   </span>
-                  <h3 className="mt-4 font-bold text-navy">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+                  <h3 className="mt-4 font-bold text-navy">{t(item.title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{t(item.body)}</p>
                 </article>
               );
             })}
@@ -421,19 +420,19 @@ export default function AboutPage() {
       {/* ─── Studio ───────────────────────────────────────────────────── */}
       <Section className="pb-4 sm:pb-6">
         <Container>
-          <Eyebrow>Visit</Eyebrow>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">The studio</h2>
+          <Eyebrow>{t("Visit")}</Eyebrow>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">{t("The studio")}</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 reveal-kids">
             {site.locations.map((location) => (
               <article key={location.label} className="rounded-[24px] border border-line bg-white p-6">
-                <h3 className="font-bold text-navy">{location.label}</h3>
-                <p className="mt-2 text-base text-muted">{location.address}</p>
-                <p className="text-base text-muted">{location.detail}</p>
+                <h3 className="font-bold text-navy">{t(location.label)}</h3>
+                <p className="mt-2 text-base text-muted">{t(location.address)}</p>
+                <p className="text-base text-muted">{t(location.detail)}</p>
               </article>
             ))}
             <article className="rounded-[24px] border border-line bg-white p-6">
-              <h3 className="font-bold text-navy">Hours &amp; contact</h3>
-              <p className="mt-2 text-base text-muted">{site.hours}</p>
+              <h3 className="font-bold text-navy">{t("Hours & contact")}</h3>
+              <p className="mt-2 text-base text-muted">{t(site.hours)}</p>
               <ul className="mt-3 space-y-1 text-base">
                 <li>
                   <a href={`mailto:${site.email}`} className="text-navy hover:text-emerald-700">
@@ -442,7 +441,7 @@ export default function AboutPage() {
                 </li>
                 <li>
                   <a href={whatsappHref()} target="_blank" rel="noreferrer" className="text-navy hover:text-emerald-700">
-                    WhatsApp {site.phoneDisplay}
+                    {t("WhatsApp")} <bdi dir="ltr">{site.phoneDisplay}</bdi>
                   </a>
                 </li>
               </ul>

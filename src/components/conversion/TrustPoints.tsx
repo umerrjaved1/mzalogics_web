@@ -1,3 +1,6 @@
+"use client";
+
+import { useI18n } from "@/lib/i18n/client";
 import { FileText, ShieldCheck, KeyRound, Clock } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -24,6 +27,7 @@ export function TrustPoints({
   layout?: "row" | "grid";
   className?: string;
 }) {
+  const { t } = useI18n();
   return (
     <ul
       className={cn(
@@ -42,7 +46,7 @@ export function TrustPoints({
             aria-hidden
             className={tone === "dark" ? "text-accent-2" : "text-emerald-700"}
           />
-          {label}
+          {t(label)}
         </li>
       ))}
     </ul>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLocalizer } from "@/lib/i18n/server";
 import Link from "next/link";
 import { Container, Eyebrow, Section } from "@/components/ui/Container";
 import { getInsights } from "@/lib/insights";
@@ -22,18 +23,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function InsightsPage() {
+export default async function InsightsPage() {
+  const { t } = await getLocalizer();
   const posts = getInsights();
 
   return (
     <Section className="dot-grid">
       <Container>
-        <Eyebrow>Insights</Eyebrow>
+        <Eyebrow>{t("Insights")}</Eyebrow>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-navy sm:text-5xl">
-          Software that has to survive Monday
+          {t("Software that has to survive Monday")}
         </h1>
         <p className="mt-4 max-w-2xl text-muted">
-          Field notes from delivery: how we scope, ship, and rescue production systems.
+          {t("Field notes from delivery: how we scope, ship, and rescue production systems.")}
         </p>
         <div className="mt-12 space-y-4">
           {posts.map((post) => (
@@ -43,11 +45,11 @@ export default function InsightsPage() {
               className="block rounded-[28px] border border-line bg-white p-6 hover:border-navy"
             >
               <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-                {post.category} · {post.date} · {post.minutes} min
+                {t(post.category)} · <bdi>{post.date}</bdi> · {post.minutes} {t("min")}
               </p>
-              <h2 className="mt-2 text-xl font-bold text-navy">{post.title}</h2>
-              <p className="mt-2 text-sm text-muted">{post.description}</p>
-              <p className="mt-3 text-xs text-muted">By {post.author}</p>
+              <h2 className="mt-2 text-xl font-bold text-navy">{t(post.title)}</h2>
+              <p className="mt-2 text-sm text-muted">{t(post.description)}</p>
+              <p className="mt-3 text-xs text-muted">{t("By")} {post.author}</p>
             </Link>
           ))}
         </div>

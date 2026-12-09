@@ -6,7 +6,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "Do you build with AI, or by hand?",
     answer:
-      "Both — you choose. On the AI-driven track our engineers direct AI through scaffolding, migrations, test drafts, and documentation, then review every diff before it merges; that usually means 30-40% fewer hours for the same scope. On the hand-crafted track no generative tooling touches your project and you get a written attestation of a fully human-authored codebase. Same team and same standards either way.",
+      "Both — you choose. On the AI-driven track our engineers direct AI through scaffolding, migrations, test drafts, and documentation, then review every diff before it merges. On the hand-crafted track no generative tooling touches your project and you get a written attestation of a fully human-authored codebase. Same team and same standards either way. Any difference in hours is confirmed in the written scope.",
   },
   {
     question: "What does it cost?",
@@ -63,7 +63,7 @@ export const pricingFaqs: FaqItem[] = [
   {
     question: "Why is the AI-driven track cheaper?",
     answer:
-      "The hourly rate is identical. AI removes hours, not people — scaffolding, migrations, test drafts, and documentation stop being typed by hand, so the same scope needs roughly 30-40% fewer billable hours. You pay for the hours we actually work.",
+      "The hourly rate is identical. AI removes hours, not people — scaffolding, migrations, test drafts, and documentation stop being typed by hand, so the same scope takes fewer billable hours. You pay for the hours we actually work, and the exact figure is set in the written scope.",
   },
   {
     question: "Is the quality lower on the AI track?",
@@ -124,3 +124,55 @@ export const faqGroups = [
 ];
 
 export const allFaqs: FaqItem[] = faqGroups.flatMap((group) => group.items);
+
+/**
+ * Homepage FAQ: the buyer objections listed in the international brief.
+ * No legal, compliance, security or service guarantees are made here.
+ */
+export const buyerFaqs: FaqItem[] = [
+  {
+    question: "How does remote collaboration work?",
+    answer:
+      "We agree overlap hours, a named technical contact and a communication channel at kick-off. Work is tracked on a board you can see, with written progress updates and a demo or build at each milestone.",
+  },
+  {
+    question: "Who owns the source code?",
+    answer:
+      "Ownership of approved deliverables, including source code, is set out in the signed agreement. Code is kept in a repository you have access to.",
+  },
+  {
+    question: "How is project scope defined?",
+    answer:
+      "Through discovery conversations that end in a written scope: features, user flows, integrations, assumptions and exclusions. You approve it before development starts.",
+  },
+  {
+    question: "How are milestones managed?",
+    answer:
+      "The scope is split into milestones, each with agreed deliverables you can review. Changes to scope are discussed and agreed in writing before they are built.",
+  },
+  {
+    question: "Can you work with our existing development team?",
+    answer:
+      "Yes. We can work in your repositories, follow your review process and coordinate with your engineers, or take on a defined part of the product.",
+  },
+  {
+    question: "Can you maintain an existing application?",
+    answer:
+      "Yes, including applications we did not build. We review the code and infrastructure first and tell you what condition it is in before agreeing a maintenance scope.",
+  },
+  {
+    question: "How do you approach AI integrations?",
+    answer:
+      "We start with what a good result looks like and what an error would cost, then choose the approach. AI features are built with evaluation, permissions and human review where needed, and AI-assisted code is reviewed by an engineer before it ships.",
+  },
+  {
+    question: "What happens after launch?",
+    answer:
+      "Any post-launch support period is agreed in the scope. After that, we can continue with maintenance, improvements or a dedicated engineer, or hand over fully to your team.",
+  },
+  {
+    question: "How is pricing determined?",
+    answer:
+      "By the approved scope: features, integrations, platforms and the level of support required. Published starting prices are on the pricing page; a firm quote follows a discovery call.",
+  },
+];

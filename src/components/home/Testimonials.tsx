@@ -2,6 +2,7 @@ import { Container, Eyebrow, Section } from "@/components/ui/Container";
 import { testimonials } from "@/content/testimonials";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Reveal } from "@/components/ui/Reveal";
+import { getLocalizer } from "@/lib/i18n/server";
 
 /**
  * Client quotes.
@@ -11,31 +12,32 @@ import { Reveal } from "@/components/ui/Reveal";
  * methodology. Nobody filters testimonials, least of all by something they
  * have not read about yet.
  */
-export function Testimonials({
+export async function Testimonials({
   photos,
 }: {
   /** slug → /media path, resolved on the server. Missing = fall back to initials. */
   photos?: Record<string, string | undefined>;
 } = {}) {
+  const { t, deep } = await getLocalizer();
   const anyAttributed = testimonials.some((item) => item.attributed);
 
   return (
     <Section id="testimonials" className="pt-14 pb-14 sm:pt-20 sm:pb-20">
       <Container>
         <Reveal className="max-w-2xl">
-          <Eyebrow>Client stories</Eyebrow>
+          <Eyebrow>{t("Client stories")}</Eyebrow>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-            People who shipped with us
+            {t("People who shipped with us")}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
             {anyAttributed
-              ? "Named where the client agreed to go on the record."
-              : "Anonymized notes from confidential engagements."}
+              ? t("Named where the client agreed to go on the record.")
+              : t("Anonymized notes from confidential engagements.")}
           </p>
         </Reveal>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {testimonials.slice(0, 3).map((item, index) => (
+          {deep(testimonials.slice(0, 3)).map((item, index) => (
             <Reveal
               key={`${item.name}-${item.role}`}
               delay={Math.min(index * 0.06, 0.24)}
@@ -55,6 +57,7 @@ export function Testimonials({
                 </div>
                 <Attribution
                   item={item}
+                  t={t}
                   photo={item.attributed ? photos?.[item.attributed.slug] : undefined}
                 />
               </SpotlightCard>
@@ -73,9 +76,11 @@ export function Testimonials({
 function Attribution({
   item,
   photo,
+  t,
 }: {
   item: (typeof testimonials)[number];
   photo?: string;
+  t: (text: string) => string;
 }) {
   const attributed = item.attributed;
   const displayName = attributed?.fullName ?? item.name;
@@ -110,7 +115,7 @@ function Attribution({
           rel="noreferrer"
           className="ml-auto shrink-0 text-xs font-semibold text-navy underline underline-offset-2"
         >
-          Visit
+          {t("Visit")}
         </a>
       ) : null}
     </div>

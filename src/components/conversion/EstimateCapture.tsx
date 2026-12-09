@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, Mail } from "lucide-react";
+import { useI18n } from "@/lib/i18n/client";
 
 /**
  * Captures the lead that reads the estimate and then leaves.
@@ -19,6 +20,7 @@ export function EstimateCapture({
   projectType: string;
   track: string;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
@@ -45,13 +47,13 @@ export function EstimateCapture({
 
       if (!response.ok) {
         const body = (await response.json().catch(() => ({}))) as { error?: string };
-        setError(body.error ?? "Could not send that. Try the full form below.");
+        setError(body.error ?? t("Could not send that. Try the full form below."));
         setStatus("error");
         return;
       }
       setStatus("ok");
     } catch {
-      setError("Could not reach the server. Try the full form below.");
+      setError(t("Could not reach the server. Try the full form below."));
       setStatus("error");
     }
   }
@@ -60,7 +62,7 @@ export function EstimateCapture({
     return (
       <p className="mt-3 flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/60 px-4 py-3 text-sm font-semibold text-emerald-800">
         <CheckCircle2 size={16} aria-hidden />
-        Sent — check your inbox. We will follow up within one business day.
+        {t("Sent — check your inbox. We will follow up within one business day.")}
       </p>
     );
   }
@@ -73,7 +75,7 @@ export function EstimateCapture({
         className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy underline underline-offset-4 hover:text-navy-2"
       >
         <Mail size={15} aria-hidden />
-        Email me this estimate
+        {t("Email me this estimate")}
       </button>
     );
   }
@@ -81,10 +83,10 @@ export function EstimateCapture({
   return (
     <div className="mt-3 rounded-2xl border border-navy/10 bg-white p-4">
       <label htmlFor="estimate-email" className="text-sm font-semibold text-navy">
-        Where should we send it?
+        {t("Where should we send it?")}
       </label>
       <p className="mt-0.5 text-xs text-muted">
-        Just the estimate and what it covers. No obligation, no sequence.
+        {t("Just the estimate and what it covers. No obligation, no sequence.")}
       </p>
       {/* Nested forms are invalid HTML — this posts on its own. */}
       <form onSubmit={onSubmit} className="mt-2.5 flex flex-wrap gap-2">
@@ -102,7 +104,7 @@ export function EstimateCapture({
           disabled={status === "loading"}
           className="shrink-0 rounded-xl bg-navy px-4 py-2.5 text-sm font-bold text-white transition hover:bg-navy-2 disabled:opacity-60"
         >
-          {status === "loading" ? "Sending…" : "Send it"}
+          {status === "loading" ? t("Sending…") : t("Send it")}
         </button>
       </form>
       <div role="status" aria-live="polite">

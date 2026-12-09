@@ -16,12 +16,12 @@ export const services: Service[] = [
     title: "AI-driven development",
     shortTitle: "AI",
     summary:
-      "AI features in your product — and an AI-assisted build that cuts billable hours 30-40%. A named engineer reviews every line.",
+      "AI features in your product, and an AI-assisted build with a named engineer reviewing every line.",
     description:
-      "Two things live here. What we build for you: assistants that answer from your own documents with citations, extraction from paperwork with a human queue for anything uncertain, and workflow agents that log every action — each shipped with an eval suite you keep. And how we build: AI drafts the scaffolding, tests, and documentation so our engineers spend their hours on your business logic, which is why the same scope costs 30-40% fewer hours. If policy rules out generated code, the hand-crafted track uses no AI tooling at all and comes with a written attestation.",
+      "Two things live here. What we build for you: assistants that answer from your own documents with citations, extraction from paperwork with a human queue for anything uncertain, and workflow agents that log every action — each shipped with an eval suite you keep. And how we build: AI drafts the scaffolding, tests, and documentation so our engineers spend their hours on your business logic. If policy rules out generated code, the hand-crafted track uses no AI tooling at all and comes with a written attestation.",
     tags: ["RAG", "Agents", "Evals", "Guardrails"],
     outcomes: [
-      "Working prototype in the first week on most projects",
+      "A prototype you can try once the written scope is approved",
       "AI features with citations, permissions, and an eval suite you keep",
       "A fully manual delivery track when you need one",
     ],
@@ -32,12 +32,12 @@ export const services: Service[] = [
     title: "Mobile app development",
     shortTitle: "Mobile",
     summary:
-      "Your app on both stores in 2-10 weeks — native, Flutter, or React Native. Our published work includes 35 Android apps live on Google Play.",
+      "Your app on iOS, Android, or both — native, Flutter, or React Native. Our published work includes 40 Android apps live on Google Play.",
     description:
-      "We design, build, and submit iOS and Android apps — native (Swift, Kotlin, Java) or one Flutter or React Native codebase when that saves you money. Android is our deepest bench: 35 published apps on Google Play covering AI photo tools, media players, utilities, and scanners. You get a written scope before work starts, a build you can install every week, and store submission handled for you.",
+      "We design, build, and submit iOS and Android apps — native (Swift, Kotlin, Java) or one Flutter or React Native codebase when that saves you money. Android is our deepest bench: 40 published apps on Google Play covering AI photo tools, media players, utilities, and scanners. You get a written scope before work starts, a build you can install every week, and store submission handled for you.",
     tags: ["iOS", "Android", "Flutter", "React Native"],
     outcomes: [
-      "A weekly installable build from week one",
+      "An installable build at each agreed milestone",
       "One codebase for both stores when it fits, native when it matters",
       "Store submission, review replies, and post-launch fixes handled",
     ],
@@ -64,9 +64,9 @@ export const services: Service[] = [
     title: "UI/UX design",
     shortTitle: "Design",
     summary:
-      "Research, flows, and a clickable Figma prototype in 2-6 weeks — developer-ready designs your engineers build from directly.",
+      "Research, flows, and a clickable Figma prototype — developer-ready designs your engineers build from directly.",
     description:
-      "We design the screens before anyone pays for code. User research, wireframes, high-fidelity Figma designs, and a clickable prototype you can put in front of customers or investors — typically 2-6 weeks depending on screens. Handoff is developer-ready: components, states, and a design system, not a folder of pictures.",
+      "We design the screens before anyone pays for code. User research, wireframes, high-fidelity Figma designs, and a clickable prototype you can put in front of customers or investors. Timing depends on the screens in the written scope. Handoff is developer-ready: components, states, and a design system, not a folder of pictures.",
     tags: ["Figma", "Design systems", "Prototypes", "UX research"],
     outcomes: [
       "Research-driven, conversion-focused UI",
@@ -80,9 +80,9 @@ export const services: Service[] = [
     title: "MVP & prototyping",
     shortTitle: "MVP",
     summary:
-      "A working MVP in 2-4 weeks: the core screens, UI/UX, and backend — fixed price, ready to demo to users or investors.",
+      "A working MVP from a written spec: the core screens, UI/UX, and backend — fixed price, ready to demo to users or investors.",
     description:
-      "We cut your idea to the smallest version worth paying for, then build it: focused screens, UI/UX, essential backend, and launch. Tightly defined starter concepts (up to five screens) ship in 7-10 days; most MVPs run 2-4 weeks on a fixed written scope. You get a product real users can touch, not a slide deck.",
+      "We cut your idea to the smallest version worth paying for, then build it: focused screens, UI/UX, essential backend, and launch. The written scope sets what is included and when it is delivered. You get a product real users can touch, not a slide deck.",
     tags: ["Discovery", "Prototype", "Launch", "Pitch-ready"],
     outcomes: [
       "A working product you can demo",

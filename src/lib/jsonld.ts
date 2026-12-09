@@ -6,6 +6,9 @@ import { jobs } from "@/content/jobs";
 import { pricingTracks } from "@/content/pricing";
 import type { TeamMember } from "@/content/team";
 
+/** Priority markets from the international marketing playbook. */
+const AREA_SERVED = ["United Arab Emirates", "Saudi Arabia", "United Kingdom", "Qatar"];
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -42,27 +45,9 @@ export function serviceJsonLd(service: Service) {
     },
     description: service.description,
     url: `${site.url}/solutions/${service.slug}`,
-    areaServed: ["Worldwide", "United States", "United Kingdom", "United Arab Emirates", "Pakistan"],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: `${service.title} Plans`,
-      itemListElement: [
-        {
-          "@type": "Offer",
-          name: `${service.title} AI-Accelerated Track`,
-          priceCurrency: "USD",
-          price: "2150",
-          description: "Rapid delivery pod powered by AI synthesis with senior architect review",
-        },
-        {
-          "@type": "Offer",
-          name: `${service.title} Hand-Crafted Track`,
-          priceCurrency: "USD",
-          price: "3250",
-          description: "100% human-authored codebase with strict IP isolation and formal verification",
-        },
-      ],
-    },
+    areaServed: AREA_SERVED,
+    // No Offer markup here: prices live only on /pricing (pricingJsonLd),
+    // generated from the same data as the visible price tables.
   };
 }
 
@@ -137,7 +122,7 @@ export function localBusinessJsonLd() {
     priceRange: "$$ - $$$",
     description: site.description,
     foundingDate: site.founded,
-    areaServed: ["Worldwide", "Pakistan", "United States", "United Kingdom", "United Arab Emirates"],
+    areaServed: AREA_SERVED,
     sameAs: socials.map((social) => social.href),
     address: {
       "@type": "PostalAddress",

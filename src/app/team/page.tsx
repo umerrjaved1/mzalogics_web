@@ -16,7 +16,7 @@ import { defaultOgImages } from "@/lib/og";
 export const metadata: Metadata = {
   title: "Team: Android, AI & Design Specialists",
   description:
-    "Meet the MZA Logics team in Lahore: Android and AI engineers and a designer. See each person's skills, background and published apps.",
+    "Meet the MZA Logics team: Android and AI engineers and a designer. See each person's skills, background and published apps.",
   alternates: {
     canonical: "/team",
   },
@@ -53,7 +53,7 @@ export default function TeamPage() {
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">
-            Engineers and a designer in Lahore. The people on this page are the ones who scope, build
+            Engineers and a designer. The people on this page are the ones who scope, build
             and ship your product, with no account managers in between.
           </p>
           <p className="mt-4 text-sm text-muted">

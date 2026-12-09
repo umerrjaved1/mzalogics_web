@@ -41,10 +41,10 @@ export const pricingTracks: PricingTrack[] = [
     short: "With AI",
     badge: "Fastest to launch",
     blurb:
-      "Our engineers lead; AI does the repetitive work. Scaffolding, boilerplate, test drafts, migrations, and documentation are generated inside our pipeline, then reviewed line by line by a named senior engineer before anything merges. You get the same standard of code in fewer hours.",
+      "Our engineers lead; AI does the repetitive work. Scaffolding, boilerplate, test drafts, migrations, and documentation are generated inside our pipeline, then reviewed line by line by a named senior engineer before anything merges. You get the same review standard, with engineers spending their time on your business logic.",
     points: [
-      "~30-40% fewer billable hours on comparable scope",
-      "Working prototype in the first week on most projects",
+      "Fewer billable hours on comparable scope, because repetitive work is drafted with AI and then reviewed",
+      "A prototype you can try once the written scope is approved",
       "Generated code passes the same tests, review, and threat model",
       "Full audit trail of what was generated and who approved it",
     ],
@@ -57,7 +57,7 @@ export const pricingTracks: PricingTrack[] = [
         compareAt: "$2,180",
         saveLabel: promo.discountLabel,
         priceNote: "Fixed scope, starting at",
-        timeline: "2-4 weeks",
+        timeline: "After the written scope",
         bestFor: "Founders validating an idea with real users",
         team: "1 senior engineer + designer, part-time delivery lead",
         includes: [
@@ -76,7 +76,7 @@ export const pricingTracks: PricingTrack[] = [
         compareAt: "$6,440",
         saveLabel: promo.discountLabel,
         priceNote: "Typical engagement, starting at",
-        timeline: "6-10 weeks",
+        timeline: "After the written scope",
         bestFor: "Teams replacing spreadsheets or scaling a live product",
         team: "2-3 engineers, designer, QA, delivery lead",
         includes: [
@@ -97,7 +97,7 @@ export const pricingTracks: PricingTrack[] = [
         compareAt: "From $15,680",
         saveLabel: promo.discountLabel,
         priceNote: "Quoted after architecture review",
-        timeline: "12 weeks+",
+        timeline: "After the written scope",
         bestFor: "Operators with compliance, scale, or AI feature needs",
         team: "Dedicated pod: 4+ engineers, AI lead, QA, DevOps, delivery",
         includes: [
@@ -122,7 +122,7 @@ export const pricingTracks: PricingTrack[] = [
       "No generative tooling anywhere in the delivery pipeline",
       "Written attestation of a fully human-authored codebase",
       "Clean-room IP provenance for legal and procurement review",
-      "Typically 30-40% longer and priced accordingly",
+      "More hours than the AI-assisted track, and priced for those hours",
     ],
     tiers: [
       {
@@ -133,7 +133,7 @@ export const pricingTracks: PricingTrack[] = [
         compareAt: "$3,300",
         saveLabel: promo.discountLabel,
         priceNote: "Fixed scope, starting at",
-        timeline: "4-6 weeks",
+        timeline: "After the written scope",
         bestFor: "Founders with IP or policy constraints from day one",
         team: "1 senior engineer + designer, part-time delivery lead",
         includes: [
@@ -152,7 +152,7 @@ export const pricingTracks: PricingTrack[] = [
         compareAt: "$9,240",
         saveLabel: promo.discountLabel,
         priceNote: "Typical engagement, starting at",
-        timeline: "10-16 weeks",
+        timeline: "After the written scope",
         bestFor: "Regulated teams that need human-authored code on record",
         team: "2-3 engineers, designer, QA, delivery lead",
         includes: [
@@ -173,7 +173,7 @@ export const pricingTracks: PricingTrack[] = [
         compareAt: "From $21,280",
         saveLabel: promo.discountLabel,
         priceNote: "Quoted after architecture review",
-        timeline: "16 weeks+",
+        timeline: "After the written scope",
         bestFor: "Enterprises with strict vendor and audit requirements",
         team: "Dedicated pod: 4+ engineers, QA, DevOps, delivery lead",
         includes: [
@@ -292,7 +292,7 @@ export const activeDeal = {
 export const pricingNotes = [
   ...(isPromoActive()
     ? [
-        `${promo.eyebrow} prices are ${promo.discountLabel} our standard starting rates and apply to statements of work signed by the end of the offer (${promo.endsLabel.toLowerCase()}).`,
+        `${promo.eyebrow} prices are ${promo.discountLabel} our standard starting rates and apply to statements of work signed by the end of the offer (${promo.endsLabel.replace(/^Ends/, "ends")}).`,
       ]
     : []),
   "All figures are in USD and exclude applicable taxes and third-party licence or cloud costs.",
@@ -322,7 +322,7 @@ export function estimateForScope(scope: LeadScope, track: "ai" | "manual" | "und
   if (scope === "ai" && id === "ai") {
     return {
       ...effectivePrice(addOns[3].price, addOns[3].compareAt),
-      timeline: "3 weeks",
+      timeline: "After the written scope",
       note: "Typical starting point for a scoped AI feature.",
     };
   }

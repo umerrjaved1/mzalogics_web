@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { services } from "@/content/services";
 import { caseStudies } from "@/content/case-studies";
 import { getInsights } from "@/lib/insights";
+import { markets } from "@/content/markets";
 import { team } from "@/content/team";
 
 interface RouteConfig {
@@ -14,6 +15,7 @@ interface RouteConfig {
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: RouteConfig[] = [
     { path: "", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/partners", priority: 0.8, changeFrequency: "monthly" },
     { path: "/solutions", priority: 0.95, changeFrequency: "weekly" },
     { path: "/pricing", priority: 0.9, changeFrequency: "weekly" },
     { path: "/work", priority: 0.85, changeFrequency: "weekly" },
@@ -43,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.9,
+    })),
+    ...markets.map((market) => ({
+      url: `${site.url}/markets/${market.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
     })),
     ...caseStudies.map((study) => ({
       url: `${site.url}/work/${study.slug}`,

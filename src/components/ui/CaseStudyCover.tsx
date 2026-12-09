@@ -88,6 +88,7 @@ function MotifSvg({ motif, accent }: { motif: Motif; accent: string }) {
 
 export function CaseStudyCover({
   industry,
+  label = industry,
   title,
   className,
   compact = false,
@@ -95,6 +96,8 @@ export function CaseStudyCover({
   local,
 }: {
   industry: string;
+  /** Displayed badge text; `industry` stays the palette key. */
+  label?: string;
   title: string;
   className?: string;
   compact?: boolean;
@@ -132,7 +135,7 @@ export function CaseStudyCover({
 
       {photo || webMock ? (
         <span className="absolute left-3 top-3 z-10 rounded-full bg-navy/80 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
-          {industry}
+          {label}
         </span>
       ) : (
         <>
@@ -142,7 +145,7 @@ export function CaseStudyCover({
           />
           <div className="absolute inset-0 flex flex-col justify-end p-5">
             <span className="w-fit rounded-full bg-white/15 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-              {industry}
+              {label}
             </span>
             {!compact && (
               <span className="mt-2 line-clamp-2 text-lg font-extrabold leading-snug text-white">{title}</span>

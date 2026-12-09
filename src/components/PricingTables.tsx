@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Sparkles, Wrench } from "lucide-react";
 import { Container, Eyebrow, Section } from "@/components/ui/Container";
@@ -8,6 +8,7 @@ import { Button, ArrowDisc } from "@/components/ui/Button";
 import { pricingTracks, type TrackId } from "@/content/pricing";
 import { effectivePrice, promoNote } from "@/content/promo";
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/lib/i18n/client";
 
 /**
  * The two delivery tracks share one price table with a toggle, so a client can
@@ -22,27 +23,31 @@ export function PricingTables({
   compact?: boolean;
   initialTrack?: TrackId;
 }) {
+  const { t, deep } = useI18n();
   const [trackId, setTrackId] = useState<TrackId>(initialTrack);
-  const track = pricingTracks.find((item) => item.id === trackId) ?? pricingTracks[0];
+  // Text and prices in the visitor's language and currency.
+  const tracks = useMemo(() => deep(pricingTracks), [deep]);
+  const track = tracks.find((item) => item.id === trackId) ?? tracks[0];
 
   return (
     <Section id="plans" className={compact ? "pt-10 pb-10 sm:pt-12 sm:pb-12" : "pt-0 sm:pt-0 pb-8 sm:pb-10"}>
       <Container>
         {compact ? (
           <div className="max-w-2xl">
-            <Eyebrow>Pricing</Eyebrow>
+            <Eyebrow>{t("Pricing")}</Eyebrow>
             <h2 className="mt-3 text-4xl font-bold tracking-tight text-navy sm:text-5xl">
-              Two ways to build. You pick.
+              {t("Two ways to build. You pick.")}
             </h2>
             <p className="mt-4 text-muted">
-              Same engineers, same standards, same review gates. The difference is whether AI does the
-              repetitive work — and what that saves you in time and budget.
+              {t(
+                "Same engineers, same standards, same review gates. The difference is whether AI does the repetitive work — and what that saves you in time and budget.",
+              )}
             </p>
           </div>
         ) : null}
 
         <div className={cn("flex flex-col gap-6", compact ? "mt-10" : "")}>
-          <TrackToggle trackId={trackId} onChange={setTrackId} />
+          <TrackToggle trackId={trackId} onChange={setTrackId} tracks={tracks} />
 
           <div className="grid gap-6 rounded-[28px] border border-black/8 bg-white p-6 sm:p-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
@@ -99,7 +104,7 @@ export function PricingTables({
                   ) : null}
                   {tier.featured ? (
                     <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
-                      Most chosen
+                      {t("Most chosen")}
                     </span>
                   ) : null}
                 </div>
@@ -122,13 +127,13 @@ export function PricingTables({
 
               <dl className={cn("mt-6 space-y-2 border-y py-4 text-sm", tier.featured ? "border-white/15" : "border-line")}>
                 <div className="flex justify-between gap-4">
-                  <dt className={tier.featured ? "text-white/55" : "text-muted"}>Timeline</dt>
+                  <dt className={tier.featured ? "text-white/55" : "text-muted"}>{t("Timeline")}</dt>
                   <dd className={cn("text-right font-medium", tier.featured ? "text-white" : "text-navy")}>
                     {tier.timeline}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className={tier.featured ? "text-white/55" : "text-muted"}>Team</dt>
+                  <dt className={tier.featured ? "text-white/55" : "text-muted"}>{t("Team")}</dt>
                   <dd className={cn("text-right font-medium", tier.featured ? "text-white" : "text-navy")}>
                     {tier.team}
                   </dd>
@@ -149,7 +154,7 @@ export function PricingTables({
               </ul>
 
               <p className={cn("mt-6 text-xs", tier.featured ? "text-white/55" : "text-muted")}>
-                Best for: {tier.bestFor}
+                {t("Best for:")} {tier.bestFor}
               </p>
 
               <Link
@@ -161,7 +166,7 @@ export function PricingTables({
                     : "bg-navy text-white hover:bg-navy-2",
                 )}
               >
-                {deal.discounted ? "Lock this rate" : "Start this plan"}
+                {deal.discounted ? t("Lock this rate") : t("Start this plan")}
               </Link>
             </article>
             );
@@ -171,11 +176,11 @@ export function PricingTables({
         {compact ? (
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button href="/pricing">
-              See full pricing
+              {t("See full pricing")}
               <ArrowDisc />
             </Button>
             <Button href="/contact" variant="secondary">
-              Talk through your scope
+              {t("Talk through your scope")}
             </Button>
           </div>
         ) : null}
@@ -184,14 +189,23 @@ export function PricingTables({
   );
 }
 
-function TrackToggle({ trackId, onChange }: { trackId: TrackId; onChange: (id: TrackId) => void }) {
+function TrackToggle({
+  trackId,
+  onChange,
+  tracks,
+}: {
+  trackId: TrackId;
+  onChange: (id: TrackId) => void;
+  tracks: typeof pricingTracks;
+}) {
+  const { t } = useI18n();
   return (
     <div
       role="tablist"
-      aria-label="Delivery track"
+      aria-label={t("Delivery track")}
       className="inline-flex w-full max-w-md self-start rounded-full border border-black/8 bg-white p-1"
     >
-      {pricingTracks.map((track) => {
+      {tracks.map((track) => {
         const active = track.id === trackId;
         const Icon = track.id === "ai" ? Sparkles : Wrench;
         return (

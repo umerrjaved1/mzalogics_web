@@ -3,6 +3,7 @@ import { ArrowDisc, Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import type { TeamMember } from "@/content/team";
 import { resolveLocal } from "@/lib/media";
+import { getLocalizer } from "@/lib/i18n/server";
 
 /**
  * The person an enquiry lands with, given its own section just before the
@@ -11,7 +12,9 @@ import { resolveLocal } from "@/lib/media";
  * Buyers of a small studio are buying the founder's judgement: show him
  * properly, then hand straight over to the form.
  */
-export function FounderNote({ founder }: { founder: TeamMember }) {
+export async function FounderNote({ founder }: { founder: TeamMember }) {
+  const { t, lang } = await getLocalizer();
+  const ar = lang === "ar";
   const portrait = resolveLocal(`/media/team/${founder.slug}-portrait.jpg`);
   const firstName = founder.name.split(" ")[0];
 
@@ -21,9 +24,9 @@ export function FounderNote({ founder }: { founder: TeamMember }) {
   // Same shape for all three: a number a buyer can compare, then what it is.
   // Labels stay short enough not to wrap in a three-column row.
   const facts = [
-    { value: founder.experience ?? "8+ years", label: "Building Android apps" },
-    { value: `${aiYears}+ years`, label: "AI features on Claude & GPT" },
-    { value: "Since 2021", label: "Running MZA Logics, Lahore" },
+    { value: t(founder.experience ?? "8+ years"), label: t("Building Android apps") },
+    { value: ar ? `أكثر من ${aiYears} سنة` : `${aiYears}+ years`, label: t("AI features on Claude & GPT") },
+    { value: t("Since 2021"), label: t("Running MZA Logics") },
   ];
 
   return (
@@ -50,20 +53,20 @@ export function FounderNote({ founder }: { founder: TeamMember }) {
               )}
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#09061a]/90 via-[#09061a]/50 to-transparent px-6 pb-5 pt-16 text-white">
                 <div className="text-lg font-bold">{founder.name}</div>
-                <div className="text-sm text-white/80">{founder.role}</div>
+                <div className="text-sm text-white/80">{t(founder.role)}</div>
               </figcaption>
             </figure>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <Eyebrow>Who reads your enquiry</Eyebrow>
+            <Eyebrow>{t("Who reads your enquiry")}</Eyebrow>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-              You talk to the engineer who scopes it — not a salesperson.
+              {t("You talk to the engineer who scopes it — not a salesperson.")}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-              Every enquiry lands with {founder.name}, founder of MZA Logics. {firstName} joins
-              the first call and writes your technical scope himself. After that, the engineers
-              building your project are the people you hear from every week.
+              {ar
+                ? `يصل كل استفسار إلى ${founder.name}، مؤسس MZA Logics. ينضم ${firstName} إلى المكالمة الأولى ويكتب نطاقك التقني بنفسه. وبعد ذلك، المهندسون الذين يبنون مشروعك هم من تتواصل معهم كل أسبوع.`
+                : `Every enquiry lands with ${founder.name}, founder of MZA Logics. ${firstName} joins the first call and writes your technical scope himself. After that, the engineers building your project are the people you hear from every week.`}
             </p>
 
             <dl className="mt-8 grid gap-4 border-t border-black/8 pt-6 sm:grid-cols-3">
@@ -77,12 +80,12 @@ export function FounderNote({ founder }: { founder: TeamMember }) {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button href="#book">
-                Write to {firstName}
+                {ar ? `راسل ${firstName}` : `Write to ${firstName}`}
                 <ArrowDisc />
               </Button>
               {founder.links?.linkedin && (
                 <Button href={founder.links.linkedin} variant="secondary">
-                  LinkedIn profile
+                  {t("LinkedIn profile")}
                 </Button>
               )}
             </div>

@@ -4,10 +4,12 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Sparkles, ShieldCheck, Zap, CheckCircle2, ArrowRight, Lock } from "lucide-react";
 import { Container, Section } from "@/components/ui/Container";
+import { useI18n } from "@/lib/i18n/client";
 import { aiStats, aiPipeline } from "@/content/ai";
 
 
 export function AiDelivery() {
+  const { t } = useI18n();
   const [selectedTrack, setSelectedTrack] = useState<"ai" | "handcrafted">("ai");
 
   return (
@@ -116,7 +118,7 @@ export function AiDelivery() {
                     View AI Pod Pricing
                     <ArrowRight size={15} />
                   </Link>
-                  <span className="text-xs text-white/60">From $940</span>
+                  <span className="text-xs text-white/60">{t("From $940")}</span>
                 </div>
               </div>
 
@@ -173,7 +175,7 @@ export function AiDelivery() {
                     View Enterprise Pricing
                     <ArrowRight size={15} />
                   </Link>
-                  <span className="text-xs text-white/60">From $1,420</span>
+                  <span className="text-xs text-white/60">{t("From $1,420")}</span>
                 </div>
               </div>
 
@@ -193,7 +195,7 @@ export function AiDelivery() {
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
                   <div className="text-3xl font-extrabold text-white">Dedicated</div>
-                  <div className="mt-2 text-xs font-medium text-white/70">Senior Engineers in Lahore</div>
+                  <div className="mt-2 text-xs font-medium text-white/70">Senior engineers</div>
                 </div>
               </div>
             </div>

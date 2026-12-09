@@ -17,8 +17,11 @@ import { team } from "@/content/team";
 import { promo, isPromoActive } from "@/content/promo";
 import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
+import { useI18n } from "@/lib/i18n/client";
 
 export function TalentRateDeck() {
+  const { t, deep, lang } = useI18n();
+  const ar = lang === "ar";
   const [billingPeriod, setBillingPeriod] = useState<"hourly" | "monthly">("hourly");
 
   // Representative team members for each tier
@@ -26,7 +29,7 @@ export function TalentRateDeck() {
   const mids = team.filter((m) => m.seniority === "Mid-Level").slice(0, 2);
   const juniors = team.filter((m) => m.seniority === "Junior / Associate").slice(0, 2);
 
-  const tiers = [
+  const baseTiers = [
     {
       id: "senior",
       name: "Senior / Lead",
@@ -110,6 +113,9 @@ export function TalentRateDeck() {
     },
   ];
 
+  // Text and prices in the visitor's language and currency; the real people stay as they are.
+  const tiers = baseTiers.map(({ specialists, ...rest }) => ({ ...deep(rest), specialists }));
+
   return (
     <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#0c0824] via-[#09051d] to-[#120a32] p-6 text-white shadow-[0_30px_90px_rgba(9,5,29,0.35)] sm:p-10 lg:p-12">
       {/* Ambient glowing orbs */}
@@ -130,24 +136,24 @@ export function TalentRateDeck() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-2 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-2" />
             </span>
-            <span>People-Powered Delivery • Direct Talent Hire</span>
+            <span>{t("People-Powered Delivery • Direct Talent Hire")}</span>
           </div>
 
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Pick &amp; Hire Specialists{" "}
+            {t("Pick & Hire Specialists")}{" "}
             <span className="bg-gradient-to-r from-accent-2 via-accent-cyan to-white bg-clip-text text-transparent">
-              by Seniority
+              {t("by Seniority")}
             </span>
           </h2>
 
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-            Prefer adding individual engineers to your existing team instead of a managed pod? Work with our engineers directly, with transparent pricing by level.
+            {t("Prefer adding individual engineers to your existing team instead of a managed pod? Work with our engineers directly, with transparent pricing by level.")}
           </p>
         </div>
 
         {/* Interactive Billing Toggle */}
         <div className="flex flex-col items-start gap-2 sm:items-end">
-          <span className="text-xs font-medium text-white/60">Choose Billing Mode</span>
+          <span className="text-xs font-medium text-white/60">{t("Choose Billing Mode")}</span>
           <div className="flex w-full flex-col gap-1 rounded-[20px] border border-white/15 bg-white/5 p-1 backdrop-blur-md sm:w-auto sm:flex-row sm:rounded-full">
             <button
               onClick={() => setBillingPeriod("hourly")}
@@ -158,7 +164,7 @@ export function TalentRateDeck() {
                   : "text-white/75 hover:text-white"
               )}
             >
-              Hourly Rate ($/hr)
+              {ar ? t("Hourly Rate") : "Hourly Rate ($/hr)"}
             </button>
             <button
               onClick={() => setBillingPeriod("monthly")}
@@ -169,9 +175,9 @@ export function TalentRateDeck() {
                   : "text-white/75 hover:text-white"
               )}
             >
-              <span>Monthly Dedicated</span>
+              <span>{t("Monthly Dedicated")}</span>
               <span className="rounded-full bg-navy/20 px-1.5 py-0.5 text-[10px] font-extrabold text-navy">
-                Save 15%
+                {t("Save 15%")}
               </span>
             </button>
           </div>
@@ -218,7 +224,7 @@ export function TalentRateDeck() {
                   ) : null}
                   {isPromoActive() ? (
                     <span className="rounded-full bg-accent-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-navy">
-                      {promo.discountLabel}
+                      {t(promo.discountLabel)}
                     </span>
                   ) : null}
                 </div>
@@ -232,8 +238,8 @@ export function TalentRateDeck() {
                 </div>
                 <p className="mt-1 text-[11px] text-white/40">
                   {billingPeriod === "hourly"
-                    ? "Billed weekly against logged sprint tickets"
-                    : "160 hours / month exclusive allocation"}
+                    ? t("Billed weekly against logged sprint tickets")
+                    : t("160 hours / month exclusive allocation")}
                 </p>
               </div>
 
@@ -244,7 +250,7 @@ export function TalentRateDeck() {
               {site.showTeam && tier.specialists.length > 0 && (
                 <div className="mt-6 border-t border-white/10 pt-4">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-white/70">
-                    On the team at this level
+                    {t("On the team at this level")}
                   </span>
                   <div className="mt-3 space-y-2.5">
                     {tier.specialists.map((member) => (
@@ -299,7 +305,7 @@ export function TalentRateDeck() {
                     : "border border-white/20 bg-white/10 text-white hover:bg-white hover:text-navy"
                 )}
               >
-                <span>Hire {tier.name} Directly</span>
+                <span>{ar ? `وظّف ${tier.name} مباشرةً` : `Hire ${tier.name} Directly`}</span>
                 <ArrowRight size={14} />
               </Link>
             </div>
@@ -312,15 +318,15 @@ export function TalentRateDeck() {
         <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-white/60 sm:justify-start">
           <div className="flex items-center gap-1.5">
             <Clock size={14} className="text-accent-cyan" />
-            <span>Reply within one business day</span>
+            <span>{t("Reply within one business day")}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <ShieldCheck size={14} className="text-accent-2" />
-            <span>No lock-in</span>
+            <span>{t("No lock-in")}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <Award size={14} className="text-amber-400" />
-            <span>100% Client IP Ownership</span>
+            <span>{t("100% Client IP Ownership")}</span>
           </div>
         </div>
 
@@ -329,7 +335,7 @@ export function TalentRateDeck() {
             href="/team"
             className="inline-flex items-center gap-2 text-xs font-bold text-accent-2 hover:underline"
           >
-            <span>Meet the team</span>
+            <span>{t("Meet the team")}</span>
             <ArrowRight size={14} />
           </Link>
         )}

@@ -43,8 +43,6 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, opacity: 0.55 }}>
           <span>mzalogics.com</span>
-          <span style={{ color: brand.teal }}>•</span>
-          <span>Lahore, Pakistan</span>
         </div>
       </div>
     ),

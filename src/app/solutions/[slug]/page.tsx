@@ -7,9 +7,9 @@ import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { AiPractice } from "@/components/AiPractice";
 import { Faq } from "@/components/Faq";
-import { aiFaqs } from "@/content/faqs";
+import { getSolutionFaqs } from "@/content/solution-faqs";
 import { getService, services } from "@/content/services";
-import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import { serviceCovers } from "@/content/visuals";
 import { MediaImg } from "@/components/ui/MediaImg";
@@ -21,6 +21,8 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { PracticeShowcase } from "@/components/solutions/PracticeShowcase";
 import { CaseStudyCover } from "@/components/ui/CaseStudyCover";
 import { defaultOgImages } from "@/lib/og";
+import { getLocalizer } from "@/lib/i18n/server";
+import { practiceProjects } from "@/content/work-picks";
 
 /** Which published work best proves each practice. Numbers come from the
  *  case-studies content itself, so the claim never drifts from the data. */
@@ -30,53 +32,6 @@ const proofFilter: Record<string, (study: CaseStudy) => boolean> = {
   "web-platforms": (study) => Boolean(study.siteUrl) || study.stack.includes("WordPress"),
   cms: (study) => study.stack.includes("WordPress"),
   "mvp-prototyping": (study) => Boolean(study.storeUrl),
-};
-
-/** The strongest projects for each practice, in the order they should show.
- *  Hand-picked rather than "first N matches", which surfaced minor utilities.
- *  Maintenance & DevOps has none on purpose: no case study documents ops work. */
-const topProjects: Record<string, string[]> = {
-  "app-development": [
-    "flight-tracker",
-    "picsgen-ai-art-photo-editor",
-    "live-earth-map",
-    "translate-all",
-    "screen-mirroring-tv",
-    "wallbox-live-wallpapers",
-  ],
-  "ai-development": [
-    "picsgen-ai-art-photo-editor",
-    "pixnova-ai-photo-editor",
-    "ai-voice-changer",
-    "beauty-cam-ai-generation",
-    "aspireai-art-video-generator",
-    "inro",
-  ],
-  "web-platforms": [
-    "real-chemistry",
-    "logisnext-americas",
-    "laugh-factory",
-    "grace-bay-resorts",
-    "sellio",
-    "voice-actor-studio",
-  ],
-  "product-design": [
-    "grace-bay-resorts",
-    "laugh-factory",
-    "picsgen-ai-art-photo-editor",
-    "afzalmart",
-    "wallbox-live-wallpapers",
-    "glore-sense",
-  ],
-  "mvp-prototyping": ["sellio", "inro", "digsup", "voice-actor-studio", "flight-tracker", "translate-all"],
-  cms: [
-    "ecommerce-data-aggregator",
-    "caredox",
-    "ic-legal",
-    "educon-international",
-    "marqon",
-    "dynamic-growth",
-  ],
 };
 
 const topHeadings: Record<string, string> = {
@@ -100,15 +55,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
+  const { t } = await getLocalizer();
   return {
-    title: `${service.title} — fixed scope & price`,
-    description: service.summary,
+    title: `${t(service.title)} — ${t("fixed scope & price")}`,
+    description: t(service.summary),
     alternates: {
       canonical: `/solutions/${slug}`,
     },
     openGraph: {
       title: `${service.title} | ${site.name}`,
-      description: service.summary,
+      description: t(service.summary),
       url: `${site.url}/solutions/${slug}`,
       images: defaultOgImages,
     },
@@ -117,34 +73,37 @@ export async function generateMetadata({
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const service = getService(slug);
-  if (!service) notFound();
+  const source = getService(slug);
+  if (!source) notFound();
+  const { t, deep } = await getLocalizer();
+  const service = deep(source);
 
   const isAi = service.slug === "ai-development";
+  // Structured data stays in English, like the rest of the page's JSON-LD.
+  const faqSource = getSolutionFaqs(source.slug);
+  const faqs = deep(faqSource);
 
   const filter = proofFilter[service.slug];
   const matches = filter ? caseStudies.filter(filter) : [];
-  const picked = (topProjects[service.slug] ?? [])
-    .map((projectSlug) => caseStudies.find((study) => study.slug === projectSlug))
-    .filter((study): study is CaseStudy => Boolean(study));
-  const proof = picked.length > 0 ? picked : matches.slice(0, 6);
+  // Best first: sites by looks, apps by downloads, apps not found on Google Play last (see work-picks.ts).
+  const proof = practiceProjects(service.slug);
   const proofTotal = matches.length;
   const showcase = proof.flatMap((study) => {
     const src = resolveLocal(`/media/work/${study.slug}.jpg`);
     if (!src) return [];
-    return [{ href: `/work/${study.slug}`, src, title: study.title, alt: `${study.title} — ${study.summary}` }];
+    return [{ href: `/work/${study.slug}`, src, title: study.title, alt: `${study.title} — ${t(study.summary)}` }];
   }).slice(0, 3);
   const cover = serviceCovers[service.slug] ?? serviceCovers["web-platforms"];
   const coverSrc = resolveLocal(cover.local);
 
   return (
     <>
-      <JsonLd data={serviceJsonLd(service)} />
+      <JsonLd data={serviceJsonLd(source)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Solutions", path: "/solutions" },
-          { name: service.title, path: `/solutions/${service.slug}` },
+          { name: source.title, path: `/solutions/${service.slug}` },
         ])}
       />
       <Section className="dot-grid">
@@ -152,7 +111,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <Eyebrow>
-                {service.number} · Solutions
+                {service.number} · {t("Solutions")}
               </Eyebrow>
               <h1 className="mt-3 text-4xl font-bold tracking-tight text-navy sm:text-5xl">{service.title}</h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{service.description}</p>
@@ -172,7 +131,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 ))}
               </ul>
               <Button href="/contact" className="mt-8">
-                Get a written scope
+                {t("Get a written scope")}
                 <ArrowDisc />
               </Button>
               <TrustPoints layout="grid" className="mt-6" />
@@ -180,7 +139,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {showcase.length > 0 ? (
               <PracticeShowcase
                 shots={showcase}
-                label={service.slug === "app-development" && proofTotal > 0 ? `${proofTotal} on Google Play` : "Published work"}
+                label={service.slug === "app-development" && proofTotal > 0 ? t("{count} on Google Play").replace("{count}", String(proofTotal)) : t("Published work")}
               />
             ) : (
             <div className="overflow-hidden rounded-[28px] border border-black/8 bg-paper shadow-lg">
@@ -207,21 +166,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <Container>
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <Eyebrow>Top projects</Eyebrow>
+                <Eyebrow>{t("Top projects")}</Eyebrow>
                 <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-                  {topHeadings[service.slug] ?? "Projects we have shipped"}
+                  {t(topHeadings[service.slug] ?? "Projects we have shipped")}
                 </h2>
                 <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
                   {service.slug === "app-development"
-                    ? `${proofTotal} of our apps are live on Google Play. These are the ones to open first.`
-                    : "Real, published projects. Open one for the details."}
+                    ? t("{count} of our apps are live on Google Play. These are the ones to open first.").replace("{count}", String(proofTotal))
+                    : t("Real, published projects. Open one for the details.")}
                 </p>
               </div>
               <Link
                 href="/work"
                 className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-5 py-2.5 text-base font-semibold text-navy shadow-sm"
               >
-                All work
+                {t("All work")}
                 <ArrowUpRight size={16} aria-hidden />
               </Link>
             </div>
@@ -234,6 +193,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 >
                   <CaseStudyCover
                     industry={study.industry}
+                    label={t(study.industry)}
                     title={study.title}
                     local={resolveLocal(`/media/work/${study.slug}.jpg`)}
                     compact
@@ -241,9 +201,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   />
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="text-lg font-bold text-navy">{study.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{study.summary}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{t(study.summary)}</p>
                     <p className="mt-auto pt-4 text-sm font-semibold text-navy">
-                      {study.storeUrl ? "On Google Play" : study.siteUrl ? "Live site" : "Case study"}{" "}
+                      {t(study.storeUrl ? "On Google Play" : study.siteUrl ? "Live site" : "Case study")}{" "}
                       <span aria-hidden className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
                     </p>
                   </div>
@@ -253,10 +213,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </Container>
         </Section>
       ) : null}
-      {isAi ? (
+      {isAi ? <AiPractice /> : null}
+      {faqs.length > 0 ? (
         <>
-          <AiPractice />
-          <Faq items={aiFaqs} />
+          <JsonLd data={faqJsonLd(faqSource)} />
+          <Faq items={faqs} />
         </>
       ) : null}
       <CtaBand />

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { getLocalizer } from "@/lib/i18n/server";
 
 export type PracticeShot = {
   href: string;
@@ -15,7 +16,7 @@ export type PracticeShot = {
  * screenshots sat on top of each other. These are the same projects, each
  * fully visible and openable.
  */
-export function PracticeShowcase({
+export async function PracticeShowcase({
   shots,
   label,
 }: {
@@ -24,6 +25,7 @@ export function PracticeShowcase({
 }) {
   const [lead, ...rest] = shots;
   if (!lead) return null;
+  const { t } = await getLocalizer();
 
   return (
     <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-navy p-3 text-white shadow-[0_24px_60px_-28px_rgba(9,6,26,0.45)] sm:p-4">
@@ -36,7 +38,7 @@ export function PracticeShowcase({
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
           {label}
         </span>
-        <span className="text-[11px] font-semibold text-white/65">Open a project</span>
+        <span className="text-[11px] font-semibold text-white/65">{t("Open a project")}</span>
       </div>
 
       <Link
@@ -47,6 +49,8 @@ export function PracticeShowcase({
         <img
           src={lead.src}
           alt={lead.alt}
+          fetchPriority="high"
+          decoding="async"
           className="aspect-[16/10] w-full object-cover object-top"
         />
         <span className="flex items-center justify-between gap-3 px-3.5 py-3 text-sm font-bold">
@@ -67,6 +71,7 @@ export function PracticeShowcase({
               <img
                 src={shot.src}
                 alt={shot.alt}
+                decoding="async"
                 className="aspect-[16/10] w-full object-cover object-top"
               />
               <span className="flex items-center justify-between gap-2 px-2.5 py-2 text-[12px] font-bold leading-tight">

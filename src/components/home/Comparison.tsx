@@ -42,7 +42,7 @@ const pillars = [
     icon: <Users size={22} />,
     tag: "Pillar 03",
     title: "People-Powered Delivery",
-    headline: "Scale Teams Instantly with Vetted Lahore Talent",
+    headline: "Scale Teams Instantly with Vetted Engineering Talent",
     body: "Our deep engineering network is your unfair advantage. Pick exactly the talent your project needs — from veteran solutions architects to productive mid-level engineers and cost-effective junior developers — all vetted, aligned, and ready in 48 hours.",
     highlight: "Transparent Rates: Junior to Lead",
     accent: "from-purple-500/20 to-pink-500/20",
@@ -167,7 +167,7 @@ export function Comparison() {
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 size={18} className="text-emerald-700 shrink-0 mt-0.5" />
                 <span className="text-navy/80 font-medium">
-                  Direct partnership with vetted technical architects in Lahore.
+                  Direct partnership with vetted technical architects.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">

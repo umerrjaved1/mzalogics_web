@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CaseStudyCover } from "@/components/ui/CaseStudyCover";
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/lib/i18n/client";
 
 export type WorkCard = {
   slug: string;
@@ -24,12 +25,13 @@ const tabs = [
 type TabId = (typeof tabs)[number]["id"];
 
 const notes: Record<TabId, string> = {
-  all: "Websites first, then the apps.",
-  websites: "Live sites for real businesses.",
-  apps: "AI apps first, then the rest of the Play catalog.",
+  all: "Best-looking sites first, then the apps by downloads.",
+  websites: "Live sites for real businesses, best-looking first.",
+  apps: "Most downloaded first.",
 };
 
 export function WorkCatalog({ items }: { items: WorkCard[] }) {
+  const { t } = useI18n();
   const [tab, setTab] = useState<TabId>("all");
   const visible = items.filter((item) => tab === "all" || (tab === "websites" ? item.kind === "website" : item.kind === "app"));
   const counts: Record<TabId, number> = {
@@ -40,7 +42,7 @@ export function WorkCatalog({ items }: { items: WorkCard[] }) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Project types" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label={t("Project types")} className="flex flex-wrap gap-2">
         {tabs.map((item) => {
           const selected = tab === item.id;
           return (
@@ -67,13 +69,13 @@ export function WorkCatalog({ items }: { items: WorkCard[] }) {
                 selected ? "border-navy bg-navy text-white" : "border-black/10 bg-white text-navy hover:border-navy/30",
               )}
             >
-              {item.label}
+              {t(item.label)}
               <span className={cn("text-xs", selected ? "text-white/70" : "text-muted")}>{counts[item.id]}</span>
             </button>
           );
         })}
       </div>
-      <p className="mt-4 text-sm text-muted">{notes[tab]}</p>
+      <p className="mt-4 text-sm text-muted">{t(notes[tab])}</p>
       <div
         role="tabpanel"
         id={`work-panel-${tab}`}
@@ -88,16 +90,17 @@ export function WorkCatalog({ items }: { items: WorkCard[] }) {
           >
             <CaseStudyCover
               industry={study.industry}
+              label={t(study.industry)}
               title={study.title}
               local={study.image}
               compact
               className="aspect-video w-full"
             />
             <div className="p-6">
-              <p className="text-sm font-semibold uppercase tracking-wide text-navy">{study.industry}</p>
+              <p className="text-sm font-semibold uppercase tracking-wide text-navy">{t(study.industry)}</p>
               <h2 className="mt-2 text-xl font-bold text-navy">{study.title}</h2>
-              <p className="mt-3 text-base leading-relaxed text-muted">{study.summary}</p>
-              <p className="mt-4 text-sm font-semibold text-navy">{study.label}</p>
+              <p className="mt-3 text-base leading-relaxed text-muted">{t(study.summary)}</p>
+              <p className="mt-4 text-sm font-semibold text-navy">{t(study.label)}</p>
             </div>
           </Link>
         ))}

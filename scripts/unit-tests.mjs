@@ -261,3 +261,79 @@ test("Reveal reveals on the observer OR the geometric failsafe", () => {
   assert.ok(src.includes("const show = inView || failsafe"), "either trigger must be enough");
   assert.ok(src.includes("registerPendingReveal"), "stays registered until it shows");
 });
+
+// ── GCC localisation: language, region and currency ─────────────────────────
+const i18nDir = join(root, "src/lib/i18n");
+const gcc = await import(pathToFileURL(join(i18nDir, "config.ts")).href);
+const money = await import(pathToFileURL(join(i18nDir, "money.ts")).href);
+const loc = await import(pathToFileURL(join(i18nDir, "localize.ts")).href);
+
+test("every GCC country maps to its own currency", () => {
+  const expected = { ae: "AED", sa: "SAR", qa: "QAR", kw: "KWD", bh: "BHD", om: "OMR" };
+  for (const [code, currency] of Object.entries(expected)) {
+    assert.equal(gcc.regionFromCountry(code.toUpperCase()), code);
+    assert.equal(gcc.REGIONS[code].currency, currency);
+  }
+});
+
+test("countries outside the GCC fall back to international USD", () => {
+  for (const country of ["US", "PK", "GB", "", null, undefined, "xx", "__proto__"]) {
+    assert.equal(gcc.regionFromCountry(country), "intl");
+  }
+  assert.equal(gcc.REGIONS.intl.currency, "USD");
+});
+
+test("Accept-Language only counts when Arabic is the first choice", () => {
+  assert.equal(gcc.prefersArabic("ar-SA,ar;q=0.9,en;q=0.5"), true);
+  assert.equal(gcc.prefersArabic("ar"), true);
+  assert.equal(gcc.prefersArabic("en-US,ar;q=0.8"), false);
+  assert.equal(gcc.prefersArabic(null), false);
+});
+
+test("USD amounts convert to rounded local prices", () => {
+  assert.equal(money.formatUsd(940, "ae", "en"), "AED 3,450");
+  assert.equal(money.formatUsd(940, "sa", "en"), "SAR 3,530");
+  assert.equal(money.formatUsd(940, "kw", "en"), "KWD 290");
+  assert.equal(money.formatUsd(940, "bh", "en"), "BHD 355");
+  assert.equal(money.formatUsd(940, "om", "en"), "OMR 360");
+  assert.equal(money.formatUsd(390, "sa", "ar"), "1,460 ر.س");
+  assert.equal(money.formatUsd(940, "intl", "en"), "$940");
+});
+
+test("only dollar amounts are rewritten, and the text around them survives", () => {
+  assert.equal(money.convertUsdInText("From $6,740", "ae", "en"), "From AED 24,750");
+  assert.equal(money.convertUsdInText("$12 – $17", "qa", "en"), "QAR 44 – QAR 62");
+  assert.equal(money.convertUsdInText("No price here, 57% off", "ae", "en"), "No price here, 57% off");
+  assert.equal(money.convertUsdInText("$940", "intl", "en"), "$940");
+  // A comma after a price is punctuation, not part of the number.
+  assert.equal(money.convertUsdInText("from $940, then $1,420.", "ae", "en"), "from AED 3,450, then AED 5,210.");
+});
+
+test("localize translates to Arabic and converts prices in one pass", () => {
+  const ctx = { lang: "ar", region: "ae" };
+  assert.equal(loc.localize("Pricing", ctx), "الأسعار");
+  assert.equal(loc.localize("From $9,150", ctx), "ابتداءً من 33,600 د.إ");
+  assert.equal(loc.localize("$1,010 / month", ctx), "3,710 د.إ / شهرياً");
+  assert.equal(loc.localize("Pricing", { lang: "en", region: "ae" }), "Pricing");
+  // Unknown strings fall back to English instead of breaking the page.
+  assert.equal(loc.localize("Not in the dictionary", ctx), "Not in the dictionary");
+});
+
+test("localizeDeep leaves routing fields alone", () => {
+  const out = loc.localizeDeep({ slug: "ai-launch", href: "/contact?plan=ai-launch", price: "$940", name: "Launch" }, { lang: "ar", region: "sa" });
+  assert.equal(out.slug, "ai-launch");
+  assert.equal(out.href, "/contact?plan=ai-launch");
+  assert.equal(out.price, "3,530 ر.س");
+  assert.equal(out.name, "الإطلاق");
+});
+
+const { ar: arDictionary } = await import(pathToFileURL(join(i18nDir, "dictionary-ar.ts")).href);
+
+test("every Arabic dictionary entry keeps the same dollar amounts as its English key", () => {
+  const dollars = (text) => (text.match(/\$(?:\d{1,3}(?:,\d{3})+|\d+)/g) ?? []).join("|");
+  const entries = Object.entries(arDictionary);
+  assert.ok(entries.length > 200);
+  for (const [key, value] of entries) {
+    assert.equal(dollars(value), dollars(key), `price mismatch in: ${key.slice(0, 60)}`);
+  }
+});
