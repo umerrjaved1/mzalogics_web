@@ -40,13 +40,12 @@ export default async function SolutionsPage() {
       <JsonLd data={servicesJsonLd()} />
       <Section className="dot-grid pb-8 sm:pb-8">
         <Container>
-          <Eyebrow>Solutions</Eyebrow>
+          <Eyebrow>{t("Solutions")}</Eyebrow>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-navy sm:text-5xl">
-            Tell us what you&apos;re building — we ship it
+            {t("Tell us what you're building — we ship it")}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Mobile apps, web platforms, AI features, MVPs, and the cloud they run on. Every
-            engagement starts with a written scope and a fixed price.
+            {t("Mobile apps, web platforms, AI features, MVPs, and the cloud they run on. Every engagement starts with a written scope and a fixed price.")}
           </p>
         </Container>
       </Section>
@@ -88,7 +87,7 @@ export default async function SolutionsPage() {
                     // eslint-disable-next-line @next/next/no-img-element -- same plain-img convention as the rest of the site
                     <img
                       src={src}
-                      alt={`${project.title}, built by MZA Logics`}
+                      alt={t("{title}, built by MZA Logics").replace("{title}", project.title)}
                       loading="lazy"
                       decoding="async"
                       className="aspect-video w-full bg-[#f4f6f8] object-cover object-top"
@@ -100,8 +99,8 @@ export default async function SolutionsPage() {
                   )}
                   <div className="p-6">
                     <p className="text-sm font-semibold text-navy">{service.number}</p>
-                    <h2 className="mt-2 text-xl font-bold text-navy">{service.title}</h2>
-                    <p className="mt-2 text-base leading-relaxed text-muted">{service.summary}</p>
+                    <h2 className="mt-2 text-xl font-bold text-navy">{t(service.title)}</h2>
+                    <p className="mt-2 text-base leading-relaxed text-muted">{t(service.summary)}</p>
                   </div>
                 </Link>
               );
@@ -109,7 +108,7 @@ export default async function SolutionsPage() {
           </div>
           <div className="mt-10">
             <Button href="/contact">
-              Get a written scope
+              {t("Get a written scope")}
               <ArrowDisc />
             </Button>
           </div>

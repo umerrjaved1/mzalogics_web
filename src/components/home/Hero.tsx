@@ -16,15 +16,16 @@ import { getLocalizer } from "@/lib/i18n/server";
 /* Real project graphics from the strongest work: the best-looking site, the
    most downloaded app and the most downloaded AI app (see work-picks.ts).
    Ordered back-to-front, so the last card sits on top. */
-function heroShots(): HeroShot[] {
+function heroShots(t: (text: string) => string): HeroShot[] {
+  const alt = (key: string, title: string) => t(key).replace("{title}", title);
   const top = topWork();
   const site = top.site(0);
   const app = top.otherApp(0);
   const ai = top.aiApp(0);
   const heroApps = [
-    { slug: site.slug, title: `${site.title} — website by MZA Logics`, eyebrow: "Web platform" },
-    { slug: app.slug, title: `${app.title} — Android app by MZA Logics`, eyebrow: "Android" },
-    { slug: ai.slug, title: `${ai.title} — AI app by MZA Logics`, eyebrow: "AI app" },
+    { slug: site.slug, title: alt("{title} — website by MZA Logics", site.title), eyebrow: "Web platform" },
+    { slug: app.slug, title: alt("{title} — Android app by MZA Logics", app.title), eyebrow: "Android" },
+    { slug: ai.slug, title: alt("{title} — AI app by MZA Logics", ai.title), eyebrow: "AI app" },
   ];
   return heroApps.flatMap((item) => {
     const src = resolveLocal(`/media/work/${item.slug}.jpg`);
@@ -106,7 +107,7 @@ export async function Hero() {
         </div>
 
         <Parallax distance={28} className="rise-in rise-in-2 relative z-10 w-full min-w-0 overflow-hidden">
-          <HeroFeatureGraphics shots={heroShots()} />
+          <HeroFeatureGraphics shots={heroShots(t)} />
         </Parallax>
       </Container>
     </section>

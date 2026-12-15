@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
-import { Button, ArrowDisc } from "@/components/ui/Button";
+import Link from "next/link";
+import { cn } from "@/lib/cn";
 import { whatsappLeadHref } from "@/lib/lead-intent";
 import { bookingHref } from "@/lib/booking";
 import { promo, isPromoActive } from "@/content/promo";
@@ -44,40 +45,50 @@ export function LeadDock() {
 
   if (!visible || suppressed) return null;
 
+  const active = isPromoActive();
+
   return (
-    <div className="fixed bottom-6 end-6 z-40 hidden w-[360px] md:block">
-      <div className="rounded-[28px] border border-white/15 bg-navy/95 p-4 text-white shadow-[0_20px_50px_rgba(9,6,26,0.45)] backdrop-blur-xl">
+    <div
+      role="complementary"
+      aria-label={t(active ? "Limited-time offer" : "Talk to an engineer")}
+      className={cn("fixed bottom-6 end-6 z-40 hidden w-[320px] md:block", !reduced && "rise-in")}
+    >
+      <div className="rounded-2xl border border-white/10 bg-navy p-4 text-white shadow-[0_16px_40px_-12px_rgba(9,6,26,0.55)]">
         <div className="flex items-start justify-between gap-3">
           <div>
-            {isPromoActive() ? (
-              <p className="text-sm font-semibold text-emerald-300">{t(promo.dockLine)}</p>
+            {active ? (
+              <p className="text-xs font-medium text-accent-2">
+                {t(promo.discountLabel)} · {t(promo.endsLabel)}
+              </p>
             ) : null}
-            <p className="mt-1 text-base font-bold leading-snug">
-              {isPromoActive()
-                ? t("Lock the reduced rate. 20 minutes. No deck required.")
-                : t("Talk to an engineer. 20 minutes. No deck required.")}
+            <p className="mt-1 text-[15px] font-semibold leading-snug">
+              {active ? t("Lock the reduced rate") : t("Talk to an engineer")}
             </p>
+            <p className="mt-0.5 text-sm text-white/55">{t("20-minute call. No deck required.")}</p>
           </div>
           <button
             type="button"
-            className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white"
+            className="-me-1 -mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full text-white/45 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-accent-2"
             aria-label={t("Dismiss lead offer")}
             onClick={() => {
               sessionStorage.setItem(STORAGE_KEY, "1");
               setVisible(false);
             }}
           >
-            <X size={16} />
+            <X size={14} />
           </button>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button href={bookingHref} className="h-11 px-4 text-sm font-bold">
+
+        <div className="mt-4 flex items-center gap-4">
+          <Link
+            href={bookingHref}
+            className="inline-flex h-9 items-center rounded-full bg-white px-4 text-sm font-semibold text-navy transition hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-2"
+          >
             {t("Book a call")}
-            <ArrowDisc />
-          </Button>
+          </Link>
           <a
             href={whatsappLeadHref()}
-            className="inline-flex h-11 items-center rounded-full border border-white/20 px-4 text-sm font-semibold text-white"
+            className="text-sm font-medium text-white/70 underline-offset-4 transition hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-2"
           >
             {t("WhatsApp")}
           </a>

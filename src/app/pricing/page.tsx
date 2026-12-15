@@ -66,9 +66,9 @@ export async function generateMetadata(): Promise<Metadata> {
   title: t("Pricing: Plans, Pods & Sprint Rates"),
   description: isPromoActive()
     ? ar
-      ? t(`${promo.discountLabel}: أسعار الاستوديو المخفضة أثناء عرض الربع الرابع. مشاريع مسار الذكاء الاصطناعي من $940، والمكتوبة يدوياً من $1,420، والمهندسون المخصصون من $1,010 شهرياً. ${promo.endsLabel}.`)
-      : t(`${promo.discountLabel} studio rates while the Q4 offer runs. AI-track builds from $940, hand-crafted from $1,420, engineers from $1,010/mo. ${promo.endsLabel}.`)
-    : t("Transparent studio rates. AI-track builds from $2,180, hand-crafted from $3,300, dedicated engineers from $2,330/mo. Fixed quote after a free call."),
+      ? t(`${t(promo.discountLabel)}: أسعار الاستوديو المخفضة أثناء فترة العرض. مشاريع مسار الذكاء الاصطناعي من $940، والمكتوبة يدوياً من $1,420، والمهندسون المخصصون من $1,010 شهرياً. ${t(promo.endsLabel)}.`)
+      : t(`${promo.discountLabel} studio rates while the offer runs. AI-track builds from $940, hand-crafted from $1,420, engineers from $1,010/mo. ${promo.endsLabel}.`)
+    : t("Transparent studio rates. AI-track builds from $1,340, hand-crafted from $2,030, dedicated engineers from $1,440/mo. Fixed quote after a free call."),
   alternates: {
     canonical: "/pricing",
   },
@@ -136,7 +136,7 @@ export default async function PricingPage() {
         </Container>
       </Section>
 
-      {/* Both offers sit above the plans: the small first step, then the Q4 rate. */}
+      {/* Both offers sit above the plans: the small first step, then the offer rate. */}
       <StarterDeal />
       <DealStrip />
       <PricingTables />

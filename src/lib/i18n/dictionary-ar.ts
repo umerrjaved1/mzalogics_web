@@ -12,6 +12,7 @@
 import { arServices } from "./dictionary-ar-services.ts";
 import { arSolutions } from "./dictionary-ar-solutions.ts";
 import { arCompany } from "./dictionary-ar-company.ts";
+import { arWork } from "./dictionary-ar-work.ts";
 
 export const ar: Record<string, string> = {
   // Page bodies live in their own files so each area can be reviewed on its own.
@@ -19,6 +20,7 @@ export const ar: Record<string, string> = {
   ...arServices,
   ...arSolutions,
   ...arCompany,
+  ...arWork,
 
   // ── Navigation ──────────────────────────────────────────────
   Solutions: "الحلول",
@@ -135,16 +137,19 @@ export const ar: Record<string, string> = {
   "Lock the reduced rate. 20 minutes. No deck required.": "ثبّت السعر المخفض. 20 دقيقة. دون عرض تقديمي.",
   "Talk to an engineer. 20 minutes. No deck required.": "تحدث مع مهندس. 20 دقيقة. دون عرض تقديمي.",
   "Dismiss lead offer": "إغلاق العرض",
-  "Q4 deal · 57% off through 31 Dec": "عرض الربع الرابع · خصم 57% حتى 31 ديسمبر",
+  "Offer · 30% off through 31 Mar": "العرض · خصم 30% حتى 31 مارس",
+  "Talk to an engineer": "تحدث مع مهندس",
+  "Lock the reduced rate": "ثبّت السعر المخفض",
+  "20-minute call. No deck required.": "مكالمة مدتها 20 دقيقة. دون عرض تقديمي.",
 
   // ── Promo ───────────────────────────────────────────────────
-  "57% off": "خصم 57%",
-  "Q4 · 57% off": "الربع الرابع · خصم 57%",
-  "Q4 close-the-deal offer": "عرض إغلاق الصفقات للربع الرابع",
-  "57% off studio rates through 31 Dec 2026": "خصم 57% على أسعار الاستوديو حتى 31 ديسمبر 2026",
-  "Same engineers and the same review gates. Book this quarter and lock the reduced starting rate on any plan.":
-    "المهندسون أنفسهم وبوابات المراجعة نفسها. احجز هذا الربع وثبّت سعر البداية المخفض على أي باقة.",
-  "Ends 31 Dec 2026": "ينتهي في 31 ديسمبر 2026",
+  "30% off": "خصم 30%",
+  "30% off till 31 Mar": "خصم 30% حتى 31 مارس",
+  "Limited-time offer": "عرض لفترة محدودة",
+  "30% off studio rates through 31 Mar 2027": "خصم 30% على أسعار الاستوديو حتى 31 مارس 2027",
+  "Same engineers and the same review gates. Sign by 31 March and lock the reduced starting rate on any plan.":
+    "المهندسون أنفسهم وبوابات المراجعة نفسها. وقّع قبل 31 مارس وثبّت سعر البداية المخفض على أي باقة.",
+  "Ends 31 Mar 2027": "ينتهي في 31 مارس 2027",
   "Lock this rate": "ثبّت هذا السعر",
   "Free 30-minute discovery call": "مكالمة استكشافية مجانية مدتها 30 دقيقة",
   "Extra 30 days of fixes on Launch and Growth": "30 يوماً إضافية من الإصلاحات في باقتي الإطلاق والنمو",
@@ -300,32 +305,32 @@ export const ar: Record<string, string> = {
   // ── Pricing: add-ons ────────────────────────────────────────
   "Dedicated engineer": "مهندس مخصص",
   "$1,010 / month": "$1,010 / شهرياً",
-  "$2,350 / month": "$2,350 / شهرياً",
+  "$1,440 / month": "$1,440 / شهرياً",
   "One senior engineer embedded in your team, full-time, minimum one month. Add the AI-assisted pipeline at no extra rate.":
     "مهندس أول واحد ضمن فريقك بدوام كامل، لمدة شهر على الأقل. ويمكن إضافة خط العمل المدعوم بالذكاء الاصطناعي دون أي زيادة في السعر.",
   "Dedicated pod": "فريق مخصص",
   "From $3,590 / month": "ابتداءً من $3,590 / شهرياً",
-  "From $8,340 / month": "ابتداءً من $8,340 / شهرياً",
+  "From $5,130 / month": "ابتداءً من $5,130 / شهرياً",
   "Three to five people — engineering, design, QA, delivery — running your roadmap as a unit with a fixed monthly cost.":
     "من ثلاثة إلى خمسة أشخاص — هندسة وتصميم وجودة وتسليم — ينفّذون خارطة طريقك كوحدة واحدة بتكلفة شهرية ثابتة.",
   "Maintenance & DevOps retainer": "اشتراك الصيانة وDevOps",
   "From $210 / month": "ابتداءً من $210 / شهرياً",
-  "From $480 / month": "ابتداءً من $480 / شهرياً",
+  "From $300 / month": "ابتداءً من $300 / شهرياً",
   "Monitoring, security patching, dependency updates, store releases, and a monthly health report.":
     "مراقبة وتحديثات أمنية وتحديث المكتبات وإصدارات المتاجر وتقرير صحي شهري.",
   "AI feature sprint": "سبرنت ميزة ذكاء اصطناعي",
   "$1,570 / 3 weeks": "$1,570 / 3 أسابيع",
-  "$3,640 / 3 weeks": "$3,640 / 3 أسابيع",
+  "$2,240 / 3 weeks": "$2,240 / 3 أسابيع",
   "A scoped AI capability in your existing product: retrieval, assistant, extraction, or classification — with an eval suite you keep.":
     "قدرة ذكاء اصطناعي محددة النطاق داخل منتجك القائم: استرجاع أو مساعد أو استخراج أو تصنيف — مع مجموعة تقييم تحتفظ بها.",
   "Product design sprint": "سبرنت تصميم المنتج",
   "$700 / 2 weeks": "$700 / أسبوعان",
-  "$1,620 / 2 weeks": "$1,620 / أسبوعان",
+  "$1,000 / 2 weeks": "$1,000 / أسبوعان",
   "Research, flows, and a clickable high-fidelity prototype you can put in front of users or investors.":
     "بحث ومسارات استخدام ونموذج أولي عالي الدقة قابل للنقر يمكنك عرضه على المستخدمين أو المستثمرين.",
   "Code & architecture audit": "تدقيق الشيفرة والبنية",
   "$340 fixed": "$340 سعر ثابت",
-  "$780 fixed": "$780 سعر ثابت",
+  "$490 fixed": "$490 سعر ثابت",
   "A written review of an existing codebase: risks, security findings, effort estimate, and a prioritised remediation plan.":
     "مراجعة مكتوبة لشيفرة قائمة: المخاطر والملاحظات الأمنية وتقدير الجهد وخطة معالجة مرتبة بالأولوية.",
 
@@ -600,20 +605,20 @@ export const ar: Record<string, string> = {
   Healthcare: "الرعاية الصحية",
 
   // ── Strings assembled from promo config at build time ───────
-  "While the Q4 close-the-deal offer runs (ends 31 Dec 2026), prices start at $940 on the AI-driven track and $1,420 hand-crafted — 57% off the standard $2,180 / $3,300. Production platforms typically start at $2,770 and $3,970, and dedicated engineers at $1,010 per month. The final number always follows a discovery call, not a tier.":
-    "خلال عرض إغلاق الصفقات للربع الرابع (ينتهي في 31 ديسمبر 2026) تبدأ الأسعار من $940 لمسار الذكاء الاصطناعي ومن $1,420 للمسار المكتوب يدوياً — بخصم 57% عن السعر المعتاد $2,180 / $3,300. وتبدأ المنصات الإنتاجية عادةً من $2,770 و$3,970، والمهندسون المخصصون من $1,010 شهرياً. الرقم النهائي يأتي دائماً بعد مكالمة استكشافية لا من الباقة.",
-  "Projects start at $2,180 on the AI-driven track and $3,300 hand-crafted. Production platforms typically start at $6,440 and $9,240, and dedicated engineers at $2,330 per month. The final number always follows a discovery call, not a tier.":
-    "تبدأ المشاريع من $2,180 لمسار الذكاء الاصطناعي ومن $3,300 للمسار المكتوب يدوياً. وتبدأ المنصات الإنتاجية عادةً من $6,440 و$9,240، والمهندسون المخصصون من $2,330 شهرياً. الرقم النهائي يأتي دائماً بعد مكالمة استكشافية لا من الباقة.",
-  "Q4 close-the-deal offer prices are 57% off our standard starting rates and apply to statements of work signed by the end of the offer (ends 31 Dec 2026).":
-    "أسعار عرض إغلاق الصفقات للربع الرابع أقل بنسبة 57% من أسعار البداية المعتادة، وتسري على عقود النطاق الموقّعة قبل نهاية العرض (ينتهي في 31 ديسمبر 2026).",
+  "While the limited-time offer runs (ends 31 Mar 2027), prices start at $940 on the AI-driven track and $1,420 hand-crafted — 30% off the standard $1,340 / $2,030. Production platforms typically start at $2,770 and $3,970, and dedicated engineers at $1,010 per month. The final number always follows a discovery call, not a tier.":
+    "خلال العرض لفترة محدودة (ينتهي في 31 مارس 2027) تبدأ الأسعار من $940 لمسار الذكاء الاصطناعي ومن $1,420 للمسار المكتوب يدوياً — بخصم 30% عن السعر المعتاد $1,340 / $2,030. وتبدأ المنصات الإنتاجية عادةً من $2,770 و$3,970، والمهندسون المخصصون من $1,010 شهرياً. الرقم النهائي يأتي دائماً بعد مكالمة استكشافية لا من الباقة.",
+  "Projects start at $1,340 on the AI-driven track and $2,030 hand-crafted. Production platforms typically start at $3,960 and $5,670, and dedicated engineers at $1,440 per month. The final number always follows a discovery call, not a tier.":
+    "تبدأ المشاريع من $1,340 لمسار الذكاء الاصطناعي ومن $2,030 للمسار المكتوب يدوياً. وتبدأ المنصات الإنتاجية عادةً من $3,960 و$5,670، والمهندسون المخصصون من $1,440 شهرياً. الرقم النهائي يأتي دائماً بعد مكالمة استكشافية لا من الباقة.",
+  "Limited-time offer prices are 30% off our standard starting rates and apply to statements of work signed by the end of the offer (ends 31 Mar 2027).":
+    "أسعار العرض لفترة محدودة أقل بنسبة 30% من أسعار البداية المعتادة، وتسري على عقود النطاق الموقّعة قبل نهاية العرض (ينتهي في 31 مارس 2027).",
   "The scope & prototype sprint ($390) is credited in full against the build that follows it.":
     "يُخصم سبرنت النطاق والنموذج الأولي ($390) بالكامل من تكلفة البناء الذي يليه.",
   "From $940 with AI": "ابتداءً من $940 مع الذكاء الاصطناعي",
   "From $2,770 with AI": "ابتداءً من $2,770 مع الذكاء الاصطناعي",
   "From $6,740 with AI": "ابتداءً من $6,740 مع الذكاء الاصطناعي",
-  "From $2,180 with AI": "ابتداءً من $2,180 مع الذكاء الاصطناعي",
-  "From $6,440 with AI": "ابتداءً من $6,440 مع الذكاء الاصطناعي",
-  "From $15,680 with AI": "ابتداءً من $15,680 مع الذكاء الاصطناعي",
+  "From $1,340 with AI": "ابتداءً من $1,340 مع الذكاء الاصطناعي",
+  "From $3,960 with AI": "ابتداءً من $3,960 مع الذكاء الاصطناعي",
+  "From $9,630 with AI": "ابتداءً من $9,630 مع الذكاء الاصطناعي",
   "Launch from $940": "الإطلاق ابتداءً من $940",
 
   // ── Talent rate deck ────────────────────────────────────────
@@ -650,8 +655,8 @@ export const ar: Record<string, string> = {
 
   // ── Metadata (home / pricing) ───────────────────────────────
   "MZA Logics | Mobile Apps, Web Platforms & AI Studio": "MZA Logics | استوديو تطبيقات الجوال ومنصات الويب والذكاء الاصطناعي",
-  "Transparent studio rates. AI-track builds from $2,180, hand-crafted from $3,300, dedicated engineers from $2,330/mo. Fixed quote after a free call.":
-    "أسعار استوديو شفافة. مشاريع مسار الذكاء الاصطناعي من $2,180، والمكتوبة يدوياً من $3,300، والمهندسون المخصصون من $2,330 شهرياً. عرض سعر ثابت بعد مكالمة مجانية.",
+  "Transparent studio rates. AI-track builds from $1,340, hand-crafted from $2,030, dedicated engineers from $1,440/mo. Fixed quote after a free call.":
+    "أسعار استوديو شفافة. مشاريع مسار الذكاء الاصطناعي من $1,340، والمكتوبة يدوياً من $2,030، والمهندسون المخصصون من $1,440 شهرياً. عرض سعر ثابت بعد مكالمة مجانية.",
   "MZA Logics | Software Engineering & AI Product Development": "MZA Logics | هندسة البرمجيات وتطوير منتجات الذكاء الاصطناعي",
   "Software engineering and AI product partner for international businesses: mobile apps, web platforms, SaaS and AI automation, with written scope and milestones.":
     "شريك في هندسة البرمجيات وتطوير منتجات الذكاء الاصطناعي للشركات حول العالم: تطبيقات الجوال ومنصات الويب وSaaS وأتمتة الذكاء الاصطناعي، بنطاق عمل مكتوب ومراحل واضحة.",

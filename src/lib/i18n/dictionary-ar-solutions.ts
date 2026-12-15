@@ -269,4 +269,53 @@ export const arSolutions: Record<string, string> = {
   "4K HD live wallpapers for the home and lock screen.": "خلفيات حية بدقة 4K للشاشة الرئيسية وشاشة القفل.",
   "Fart, horn and clipper sounds, your own prank sounds and a fake video call prank.": "أصوات مقالب وأبواق ومقصّات، مع إمكانية إضافة أصواتك ومقلب مكالمة فيديو وهمية.",
   "A UAE motors marketplace for cars, motorcycles, boats, number plates and real estate.": "سوق إلكتروني للمركبات في الإمارات للسيارات والدراجات النارية والقوارب واللوحات المميزة والعقارات.",
+
+  // ── Solutions index and the dual-track delivery block ──────
+  "Tell us what you're building — we ship it": "أخبرنا بما تريد بناءه — ونحن نُسلّمه",
+  "Mobile apps, web platforms, AI features, MVPs, and the cloud they run on. Every engagement starts with a written scope and a fixed price.":
+    "تطبيقات الجوال ومنصات الويب وميزات الذكاء الاصطناعي والنماذج الأولية، والبنية السحابية التي تعمل عليها. كل تعاقد يبدأ بنطاق عمل مكتوب وسعر ثابت.",
+  "{title}, built by MZA Logics": "{title}، من تطوير MZA Logics",
+  "Dual-Track Delivery Engine": "منظومة تسليم بمسارين",
+  "Two Ways to Ship.": "طريقتان للتسليم.",
+  "Zero Compromise on Quality.": "دون أي تنازل عن الجودة.",
+  "Pick speed with senior review, or a fully hand-written track when policy forbids LLMs.":
+    "اختر السرعة مع مراجعة مهندسين كبار، أو مساراً مكتوباً يدوياً بالكامل حين تمنع سياساتكم استخدام نماذج اللغة الكبيرة.",
+  "AI-Driven (Speed & Value)": "بالذكاء الاصطناعي (سرعة وقيمة)",
+  "100% Hand-Crafted (Enterprise)": "يدوي ١٠٠٪ (للمؤسسات)",
+  "Recommended for Startups & Fast Growth": "موصى به للشركات الناشئة وسريعة النمو",
+  "AI-Driven Development Pod": "فريق تطوير مدعوم بالذكاء الاصطناعي",
+  "AI drafts. Senior architects review every line. You ship faster without giving up ownership.":
+    "الذكاء الاصطناعي يكتب المسودة، والمعماريون الكبار يراجعون كل سطر. تُطلق أسرع دون أن تتنازل عن الملكية.",
+  "2x to 3x Sprint Velocity": "سرعة إنجاز أعلى بمرتين إلى ثلاث مرات في كل دورة",
+  "Automated Unit & E2E Testing": "اختبارات آلية للوحدات ومن البداية إلى النهاية",
+  "100% Senior Human Code Review": "مراجعة بشرية ١٠٠٪ من مهندسين كبار",
+  "Full IP Ownership from Day 1": "ملكية فكرية كاملة لك من اليوم الأول",
+  "View AI Pod Pricing": "اطّلع على أسعار فريق الذكاء الاصطناعي",
+  "Strict Enterprise Compliance & IP Isolation": "امتثال مؤسسي صارم وعزل للملكية الفكرية",
+  "Hand-Crafted Engineering Pod": "فريق هندسي بكتابة يدوية",
+  "No generated code. Written by named engineers. Built for regulated healthcare and finance.":
+    "لا شيفرة مولّدة آلياً. يكتبها مهندسون معروفون بالاسم، ومصمم لقطاعي الرعاية الصحية والمالية الخاضعين للتنظيم.",
+  "Zero AI LLM Assistance": "دون أي استعانة بنماذج اللغة الكبيرة",
+  "Strict IP & NDA Isolation": "عزل صارم للملكية الفكرية واتفاقيات عدم الإفصاح",
+  "HIPAA & SOC-2 Type II Ready": "جاهز لمتطلبات HIPAA وSOC-2 Type II",
+  "Formal Verification Architecture": "بنية قائمة على التحقق الرسمي",
+  "View Enterprise Pricing": "اطّلع على أسعار المؤسسات",
+  "Human-Authored Clean Code": "شيفرة نظيفة مكتوبة بأيدٍ بشرية",
+  "External AI Model Data Leakage": "تسرّب للبيانات إلى نماذج ذكاء اصطناعي خارجية",
+  "Rigorous Quality & Security": "جودة وأمان صارمان",
+  Dedicated: "مخصص",
+  "Senior engineers": "مهندسون كبار",
+  "Our Automated Quality Gates": "بوابات الجودة الآلية لدينا",
+  "Faster first delivery on the AI track": "تسليم أول أسرع في مسار الذكاء الاصطناعي",
+  "Merges with a named human reviewer": "دمج للشيفرة بمراجع بشري معروف بالاسم",
+  "Client datasets used for vendor training": "بيانات عملاء استُخدمت لتدريب نماذج الموردين",
+  "Delivery tracks — with AI or fully manual": "مسارا تسليم — بالذكاء الاصطناعي أو يدوي بالكامل",
+
+  // ── Home page image descriptions ({title} is the project name) ──
+  "{title} app for Android, built by MZA Logics": "تطبيق {title} لنظام Android، من تطوير MZA Logics",
+  "{title} AI app, built by MZA Logics": "تطبيق {title} بالذكاء الاصطناعي، من تطوير MZA Logics",
+  "{title} product, built by MZA Logics": "منتج {title}، من تطوير MZA Logics",
+  "{title} — website by MZA Logics": "{title} — موقع من تطوير MZA Logics",
+  "{title} — Android app by MZA Logics": "{title} — تطبيق Android من تطوير MZA Logics",
+  "{title} — AI app by MZA Logics": "{title} — تطبيق ذكاء اصطناعي من تطوير MZA Logics",
 };

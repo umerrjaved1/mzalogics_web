@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { compileMDX } from "next-mdx-remote/rsc";
+import type { Lang } from "@/lib/i18n/config";
 
 export type InsightMeta = {
   slug: string;
@@ -14,6 +15,8 @@ export type InsightMeta = {
 };
 
 const insightsDir = path.join(process.cwd(), "src/content/insights");
+/** Translations sit beside the originals as ar/<slug>.mdx; a missing one falls back to English. */
+const translatedDir = (lang: Lang) => path.join(insightsDir, lang);
 
 export function getInsightSlugs() {
   if (!fs.existsSync(insightsDir)) return [];
@@ -38,9 +41,11 @@ export function getInsights(): InsightMeta[] {
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
-export async function getInsight(slug: string) {
-  const file = path.join(insightsDir, `${slug}.mdx`);
-  if (!fs.existsSync(file)) return null;
+export async function getInsight(slug: string, lang: Lang = "en") {
+  const original = path.join(insightsDir, `${slug}.mdx`);
+  if (!fs.existsSync(original)) return null;
+  const translated = lang === "en" ? null : path.join(translatedDir(lang), `${slug}.mdx`);
+  const file = translated && fs.existsSync(translated) ? translated : original;
   const raw = fs.readFileSync(file, "utf8");
   const { content, data } = matter(raw);
   const { content: mdx } = await compileMDX({

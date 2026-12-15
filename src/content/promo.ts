@@ -10,19 +10,22 @@
  * To run a new one: change the copy and push `endsAt` out.
  */
 export const promo = {
-  id: "q4-2026",
+  id: "offer-2027-03",
   enabled: true,
-  /** ISO 8601 with offset. Studio time is PKT (UTC+5). */
-  endsAt: "2026-12-31T23:59:59+05:00",
+  /**
+   * ISO 8601 with offset. Studio time is PKT (UTC+5).
+   * Owner decision (10 Dec 2026): prices stay fixed and the 30% offer runs to 31 Mar 2027.
+   */
+  endsAt: "2027-03-31T23:59:59+05:00",
 
-  discountLabel: "57% off",
-  navLabel: "Q4 · 57% off",
-  eyebrow: "Q4 close-the-deal offer",
-  title: "57% off studio rates through 31 Dec 2026",
-  body: "Same engineers and the same review gates. Book this quarter and lock the reduced starting rate on any plan.",
-  endsLabel: "Ends 31 Dec 2026",
+  discountLabel: "30% off",
+  navLabel: "30% off till 31 Mar",
+  eyebrow: "Limited-time offer",
+  title: "30% off studio rates through 31 Mar 2027",
+  body: "Same engineers and the same review gates. Sign by 31 March and lock the reduced starting rate on any plan.",
+  endsLabel: "Ends 31 Mar 2027",
   cta: "Lock this rate",
-  dockLine: "Q4 deal · 57% off through 31 Dec",
+  dockLine: "Offer · 30% off through 31 Mar",
   extras: [
     "Free 30-minute discovery call",
     "Extra 30 days of fixes on Launch and Growth",
@@ -53,8 +56,8 @@ export function effectivePrice(price: string, compareAt?: string) {
   return { price: compareAt ?? price, compareAt: undefined, discounted: false as const };
 }
 
-/** Strips a leading "Q4 deal · " style prefix once the offer has ended. */
+/** Strips a leading "Offer · " / "Q4 deal · " style prefix once the offer has ended. */
 export function promoNote(note: string): string {
   if (isPromoActive()) return note;
-  return note.replace(/^Q4 deal\s*·\s*/i, "").replace(/^Q4 deal\s*/i, "");
+  return note.replace(/^(?:Q4 deal|Offer)\s*·?\s*/i, "");
 }

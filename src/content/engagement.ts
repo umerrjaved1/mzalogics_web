@@ -15,17 +15,17 @@ export const engagementModels = [
   {
     title: "Launch",
     body: "For MVPs, pilots, and single-purpose apps. Discovery, focused screens, UI/UX, and the essential backend — enough to put something real in front of users.",
-    points: ["Fixed scope and price", "UI/UX included", dealPoint("$940", "$2,180")],
+    points: ["Fixed scope and price", "UI/UX included", dealPoint("$940", "$1,340")],
   },
   {
     title: "Growth",
     body: "For production platforms with real users: custom modules, dashboards, role-based access, integrations, and an automated test suite.",
-    points: ["Custom features", "Integrations & CI/CD", dealPoint("$2,770", "$6,440")],
+    points: ["Custom features", "Integrations & CI/CD", dealPoint("$2,770", "$3,960")],
   },
   {
     title: "Enterprise",
     body: "For large-scale systems: custom architecture, a dedicated pod, AI features, SSO and audit logging, and long-term support under an SLA.",
-    points: ["Dedicated pod", "Custom architecture", dealPoint("$6,740", "$15,680")],
+    points: ["Dedicated pod", "Custom architecture", dealPoint("$6,740", "$9,630")],
   },
 ] as const;
 

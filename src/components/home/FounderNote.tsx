@@ -40,7 +40,7 @@ export async function FounderNote({ founder }: { founder: TeamMember }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={portrait}
-                  alt={`${founder.name}, ${founder.role}`}
+                  alt={`${founder.name}${lang === "ar" ? "، " : ", "}${t(founder.role)}`}
                   className="h-full w-full object-cover object-top"
                   loading="lazy"
                 />

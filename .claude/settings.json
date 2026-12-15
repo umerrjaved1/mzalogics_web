@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./_archive/**)",
+      "Read(./.next/**)",
+      "Read(./Data/**)",
+      "Read(./social/**)",
+      "Read(./docs/**)",
+      "Read(./MzaLogicsMarketing/**)",
+      "Read(./package-lock.json)",
+      "Read(./tsconfig.tsbuildinfo)"
+    ]
+  }
+}

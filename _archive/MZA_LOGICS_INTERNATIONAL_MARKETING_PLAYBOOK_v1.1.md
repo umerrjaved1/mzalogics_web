@@ -520,7 +520,37 @@ Required statement:
 
 ### 4.4 Pricing consistency
 
-Visible prices, structured data, promotions, sprint credit, and internal qualification rules must agree. Current structured service-offer values may not match the visible pricing page. This is `NEEDS OWNER CONFIRMATION`.
+Visible prices, structured data, promotions, sprint credit, and internal qualification rules must agree. As of 10 Dec 2026 the website's structured pricing data follows the same offer switch as the visible pricing tables: offer prices with a `priceValidUntil` date while the offer runs, standard prices after it ends.
+
+### 4.5 Current public prices and offer
+
+Status: `OWNER_APPROVED` — owner decision recorded 10 Dec 2026.
+
+- Prices are fixed for the next three to four months. Do not change them before the offer ends.
+- **Offer:** 30% off standard starting rates (reduced from 57%), named "Limited-time offer".
+- **Offer ends:** 31 March 2027, 23:59 PKT. It applies to statements of work signed by that date.
+- After 31 March 2027 the standard prices below become the public prices unless the owner approves a new offer.
+- The single source on the website is `src/content/promo.ts` (offer) and `src/content/pricing.ts` (prices).
+
+| Plan | Offer price | Standard price |
+|---|---|---|
+| AI-driven Launch | $940 | $1,340 |
+| AI-driven Growth | $2,770 | $3,960 |
+| AI-driven Enterprise | From $6,740 | From $9,630 |
+| Hand-crafted Launch | $1,420 | $2,030 |
+| Hand-crafted Growth | $3,970 | $5,670 |
+| Hand-crafted Enterprise | From $9,150 | From $13,070 |
+| Dedicated engineer | $1,010 / month | $1,440 / month |
+| Dedicated pod | From $3,590 / month | From $5,130 / month |
+| Maintenance & DevOps retainer | From $210 / month | From $300 / month |
+| AI feature sprint | $1,570 / 3 weeks | $2,240 / 3 weeks |
+| Product design sprint | $700 / 2 weeks | $1,000 / 2 weeks |
+| Code & architecture audit | $340 fixed | $490 fixed |
+| Scope & prototype sprint | $390 (no discount) | $390 |
+
+Direct-hire talent rates (offer / standard): Senior $12–$17 / $17–$24 per hour, $1,160–$1,490 / $1,660–$2,130 per month; Mid-level $9–$12 / $13–$17 per hour, $820–$1,010 / $1,170–$1,440 per month; Junior $5–$7 / $7–$10 per hour, $530–$680 / $760–$970 per month.
+
+The bot and outreach may quote these figures as starting points, with the required statement in Section 4.3.
 
 ## 5. Portfolio and case-study system
 
@@ -2721,8 +2751,8 @@ Automation:
 11. $90 zero-qualified-enquiry stop
 12. $180 total cash ceiling
 13. $20 Meta validation ceiling
-14. Public prices and promotion expiry
-15. Structured-data prices
+14. ~~Public prices and promotion expiry~~ — resolved 10 Dec 2026: 30% offer to 31 Mar 2027, prices fixed (Section 4.5)
+15. ~~Structured-data prices~~ — resolved 10 Dec 2026: structured data follows the visible offer (Section 4.4)
 16. Refund and milestone commitments
 17. Delivery capacity
 18. Response owner and SLA
@@ -2786,7 +2816,7 @@ Document checks:
 
 The following prevent production activation:
 
-1. Owner has not confirmed the 34 items in Section 19.
+1. Owner has not confirmed 32 of the 34 items in Section 19 (items 14 and 15 resolved 10 Dec 2026).
 2. API accounts, plans, scopes, app reviews, and tokens have not been verified.
 3. The Google Sheets workbook has not been created or validated.
 4. n8n workflows have not been built or tested.
@@ -2794,7 +2824,7 @@ The following prevent production activation:
 6. Social publishing API capabilities have not been verified against current platform documentation and account permissions.
 7. Lead-notification destination is not confirmed.
 8. Portfolio permissions and evidence are not fully verified.
-9. Public and structured pricing consistency is unresolved.
+9. ~~Public and structured pricing consistency is unresolved.~~ Resolved 10 Dec 2026 (Sections 4.4 and 4.5).
 10. Legal/privacy requirements by market are not approved.
 11. Hreflang variants do not have an approved URL/content map.
 12. No paid-media release gate has been demonstrated.

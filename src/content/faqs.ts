@@ -11,8 +11,8 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "What does it cost?",
     answer: isPromoActive()
-      ? `While the ${promo.eyebrow} runs (${promo.endsLabel.replace(/^Ends/, "ends")}), prices start at $940 on the AI-driven track and $1,420 hand-crafted — ${promo.discountLabel} the standard $2,180 / $3,300. Production platforms typically start at $2,770 and $3,970, and dedicated engineers at $1,010 per month. The final number always follows a discovery call, not a tier.`
-      : "Projects start at $2,180 on the AI-driven track and $3,300 hand-crafted. Production platforms typically start at $6,440 and $9,240, and dedicated engineers at $2,330 per month. The final number always follows a discovery call, not a tier.",
+      ? `While the ${promo.eyebrow.toLowerCase()} runs (${promo.endsLabel.replace(/^Ends/, "ends")}), prices start at $940 on the AI-driven track and $1,420 hand-crafted — ${promo.discountLabel} the standard $1,340 / $2,030. Production platforms typically start at $2,770 and $3,970, and dedicated engineers at $1,010 per month. The final number always follows a discovery call, not a tier.`
+      : "Projects start at $1,340 on the AI-driven track and $2,030 hand-crafted. Production platforms typically start at $3,960 and $5,670, and dedicated engineers at $1,440 per month. The final number always follows a discovery call, not a tier.",
   },
   {
     question: "What does MZA Logics actually build?",

@@ -14,7 +14,9 @@ function projectImage(slug: string, alt: string) {
 
 /* The category cards use the second-best pick of each kind (index 1), because
    the hero already shows the best (index 0). See work-picks.ts. */
-function buildScenes() {
+function buildScenes(t: (text: string) => string) {
+  // Alt text keeps a {title} slot so one dictionary entry covers every project.
+  const alt = (key: string, title: string) => t(key).replace("{title}", title);
   const top = topWork();
   const app = top.otherApp(1);
   const site = top.site(1);
@@ -25,26 +27,26 @@ function buildScenes() {
     href: "/solutions/app-development",
     title: "Mobile apps",
     caption: "40 of our apps are live on Google Play.",
-    visual: projectImage(app.slug, `${app.title} app for Android, built by MZA Logics`),
+    visual: projectImage(app.slug, alt("{title} app for Android, built by MZA Logics", app.title)),
   },
   {
     href: "/solutions/web-platforms",
     title: "Web platforms",
     caption: "Dashboards and stores your team runs all day.",
-    visual: projectImage(site.slug, `${site.title} website, built by MZA Logics`),
+    visual: projectImage(site.slug, alt("{title} website, built by MZA Logics", site.title)),
   },
   {
     href: "/solutions/ai-development",
     title: "AI in the product",
     caption: "Answers with citations, a human on doubt.",
-    visual: projectImage(ai.slug, `${ai.title} AI app, built by MZA Logics`),
+    visual: projectImage(ai.slug, alt("{title} AI app, built by MZA Logics", ai.title)),
   },
   {
     href: "/solutions/mvp-prototyping",
     title: "MVP from a written spec",
     caption: "Spec, build, launch — one fixed price.",
     // A real MVP we shipped (the best-looking one), not a drawn storyboard.
-    visual: projectImage(mvp.slug, `${mvp.title} product, built by MZA Logics`),
+    visual: projectImage(mvp.slug, alt("{title} product, built by MZA Logics", mvp.title)),
   },
   {
     href: "/solutions/cloud",
@@ -63,7 +65,7 @@ function buildScenes() {
 
 export async function Solutions() {
   const { t } = await getLocalizer();
-  const scenes = buildScenes();
+  const scenes = buildScenes(t);
   return (
     <Section id="solutions" className="section-tint pt-16 pb-16 sm:pt-24 sm:pb-24">
       <Container>

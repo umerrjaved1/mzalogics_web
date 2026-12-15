@@ -4,10 +4,14 @@ import { services } from "@/content/services";
 import { homeFaqs } from "@/content/faqs";
 import { jobs } from "@/content/jobs";
 import { pricingTracks } from "@/content/pricing";
+import { effectivePrice, promo } from "@/content/promo";
 import type { TeamMember } from "@/content/team";
 
 /** Priority markets from the international marketing playbook. */
 const AREA_SERVED = ["United Arab Emirates", "Saudi Arabia", "United Kingdom", "Qatar"];
+
+/** Organization-level reach: the service markets plus Pakistan (home market). */
+const ORG_AREA_SERVED = [...AREA_SERVED, "Pakistan"];
 
 export function organizationJsonLd() {
   return {
@@ -21,6 +25,15 @@ export function organizationJsonLd() {
     telephone: site.phoneHref,
     description: site.description,
     sameAs: socials.map((social) => social.href),
+    foundingDate: site.founded,
+    areaServed: ORG_AREA_SERVED,
+    knowsAbout: ["mobile app development", "web platforms", "SaaS", "AI features"],
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: site.email,
+      telephone: site.phoneHref,
+      contactType: "sales",
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: site.locations[0].address,
@@ -182,7 +195,10 @@ export function personJsonLd(member: TeamMember) {
   };
 }
 
-/** One Offer per tier across both delivery tracks. */
+/**
+ * One Offer per tier across both delivery tracks. Prices follow the same
+ * promo switch as the visible tables, so the markup never disagrees with the page.
+ */
 export function pricingJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -190,15 +206,19 @@ export function pricingJsonLd() {
     name: `${site.name} Engineering Plans`,
     url: `${site.url}/pricing`,
     itemListElement: pricingTracks.flatMap((track) =>
-      track.tiers.map((tier) => ({
-        "@type": "Offer",
-        name: `${tier.name} — ${track.label}`,
-        description: tier.tagline,
-        priceCurrency: "USD",
-        price: tier.price.replace(/[^0-9]/g, ""),
-        url: `${site.url}/pricing`,
-        category: track.label,
-      })),
+      track.tiers.map((tier) => {
+        const deal = effectivePrice(tier.price, tier.compareAt);
+        return {
+          "@type": "Offer",
+          name: `${tier.name} — ${track.label}`,
+          description: tier.tagline,
+          priceCurrency: "USD",
+          price: deal.price.replace(/[^0-9]/g, ""),
+          ...(deal.discounted ? { priceValidUntil: promo.endsAt.slice(0, 10) } : {}),
+          url: `${site.url}/pricing`,
+          category: track.label,
+        };
+      }),
     ),
   };
 }

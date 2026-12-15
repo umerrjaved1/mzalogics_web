@@ -6,6 +6,7 @@ import { getInsight, getInsightSlugs } from "@/lib/insights";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import { defaultOgImages } from "@/lib/og";
+import { getLocalizer } from "@/lib/i18n/server";
 
 export function generateStaticParams() {
   return getInsightSlugs().map((file) => ({ slug: file.replace(/\.mdx$/, "") }));
@@ -17,7 +18,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getInsight(slug);
+  const { lang } = await getLocalizer();
+  const post = await getInsight(slug, lang);
   if (!post) return {};
   return {
     // The root layout's template appends "| MZA Logics"; a section name on
@@ -42,7 +44,8 @@ export async function generateMetadata({
 
 export default async function InsightPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = await getInsight(slug);
+  const { t, lang } = await getLocalizer();
+  const post = await getInsight(slug, lang);
   if (!post) notFound();
 
   const articleJsonLd = {
@@ -76,11 +79,11 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
       <Section>
         <Container className="max-w-3xl">
           <Eyebrow>
-            {post.meta.category} · {post.meta.date}
+            {t(post.meta.category)} · <bdi>{post.meta.date}</bdi>
           </Eyebrow>
           <h1 className="mt-3 text-4xl font-bold tracking-tight text-navy sm:text-5xl">{post.meta.title}</h1>
           <p className="mt-3 text-sm text-muted">
-            {post.meta.author} · {post.meta.minutes} min read
+            {post.meta.author} · {post.meta.minutes} {t("min read")}
           </p>
           <div className="insight-body mt-10 space-y-4 text-[15px] leading-7 text-muted [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-navy [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
             {post.mdx}

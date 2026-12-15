@@ -1,0 +1,35 @@
+# MZA Logics
+> Software engineering and AI product partner building mobile apps, web platforms, SaaS, and AI features.
+
+- Website: https://mzalogics.com
+- Email: mzalogics@gmail.com
+- Phone: +92 3003600188
+- LinkedIn: https://www.linkedin.com/company/mza-logics
+- Founded: 2021
+- Studio: 144 G Block, D.H.A. Main Blvd, Sector G DHA Phase 1, Lahore, Punjab 54792, Pakistan
+- Hours: Mon–Fri, 9:00–18:00 PKT (UTC+5)
+- Clients own the code and IP from day one. Scope is written before the build starts.
+
+## Services
+- Mobile app development (iOS, Android, Flutter): https://mzalogics.com/solutions/app-development
+- Custom web development: https://mzalogics.com/solutions/web-platforms
+- AI-driven development: https://mzalogics.com/solutions/ai-development
+- UI/UX design: https://mzalogics.com/solutions/product-design
+- MVP and prototyping: https://mzalogics.com/solutions/mvp-prototyping
+- Maintenance and DevOps: https://mzalogics.com/solutions/cloud
+- CMS development: https://mzalogics.com/solutions/cms
+- Hire engineers: https://mzalogics.com/talent
+- Project rescue: https://mzalogics.com/rescue
+
+## Markets
+- UAE: https://mzalogics.com/markets/uae
+- Saudi Arabia: https://mzalogics.com/markets/saudi-arabia
+- United Kingdom: https://mzalogics.com/markets/uk
+
+## Also read
+- About: https://mzalogics.com/about
+- Work: https://mzalogics.com/work
+- Pricing: https://mzalogics.com/pricing
+- FAQ: https://mzalogics.com/faq
+- Contact: https://mzalogics.com/contact
+- Sitemap: https://mzalogics.com/sitemap.xml
