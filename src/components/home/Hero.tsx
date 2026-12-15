@@ -107,7 +107,7 @@ export async function Hero() {
               as a gimmick. */}
           <dl className="rise-in rise-in-3 mt-10 grid w-full max-w-lg grid-cols-3 divide-x divide-black/10 border-t border-black/10 pt-6">
             {[
-              { label: "Focused services", value: "7", count: false },
+              { label: "Products developed", value: "100+", count: false },
               { label: "Building since", value: site.founded, count: false },
               { label: "Reply within", value: "24h", count: false },
             ].map((stat, i) => (

@@ -698,6 +698,7 @@ export const ar: Record<string, string> = {
   "Discuss Your Project": "ناقش مشروعك",
   "Explore Our Work": "استكشف أعمالنا",
   "Focused services": "خدمة متخصصة",
+  "Products developed": "منتج تم تطويره",
   "Published work": "أعمال منشورة",
   "Apps · Web · AI": "تطبيقات · ويب · ذكاء اصطناعي",
   "Fixed scope · Weekly demos · Your code + IP": "نطاق ثابت · عروض أسبوعية · الشيفرة والملكية لك",
