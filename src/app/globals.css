@@ -234,6 +234,15 @@ body {
   animation: float 5s ease-in-out infinite;
 }
 
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes pulseGlow {
   0%, 100% {
     opacity: 0.4;

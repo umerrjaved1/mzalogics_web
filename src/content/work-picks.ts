@@ -28,18 +28,25 @@ const practiceBlend: Record<string, { sites: number; apps: number }> = {
  * numbers" rule still holds. If a pick ever goes missing, the ranked best is
  * used instead.
  */
-const HERO_APP = "all-video-player";
-const HERO_AI = "ai-voice-changer";
+const HERO_SLUGS = [
+  "snaptune-ai-photo-editor",
+  "ai-voice-changer",
+  "all-video-player",
+  "grace-bay-resorts",
+  "beauty-cam-ai-generation",
+  "fire-text-photo-frame",
+] as const;
 
-export function heroWork() {
+/** The hero slides, in order. Apps need a verified Play listing; sites just need to exist. */
+export function heroSlides(): CaseStudy[] {
+  const picked = HERO_SLUGS.flatMap((slug) => {
+    const study = caseStudies.find((item) => item.slug === slug);
+    if (!study) return [];
+    return !study.storeUrl || playStats[slug] ? [study] : [];
+  });
+  if (picked.length > 0) return picked;
   const top = topWork();
-  const find = (slug: string) =>
-    caseStudies.find((study) => study.slug === slug && study.storeUrl && playStats[slug]);
-  return {
-    site: top.site(0),
-    app: find(HERO_APP) ?? top.otherApp(0),
-    ai: find(HERO_AI) ?? top.aiApp(0),
-  };
+  return [top.site(0), top.otherApp(0), top.aiApp(0)];
 }
 
 /**
@@ -48,8 +55,7 @@ export function heroWork() {
  */
 export function cardWork() {
   const top = topWork();
-  const hero = heroWork();
-  const used = new Set([hero.site.slug, hero.app.slug, hero.ai.slug]);
+  const used = new Set(heroSlides().map((study) => study.slug));
   const next = (pick: (index: number) => CaseStudy) => {
     for (let i = 0; i < 6; i += 1) if (!used.has(pick(i).slug)) return pick(i);
     return pick(0);
@@ -63,12 +69,9 @@ export function cardWork() {
  * of repeating the same images a screen apart.
  */
 export function homeAboveWorkSlugs(): Set<string> {
-  const hero = heroWork();
   const cards = cardWork();
   return new Set([
-    hero.site.slug,
-    hero.app.slug,
-    hero.ai.slug,
+    ...heroSlides().map((study) => study.slug),
     cards.site.slug,
     cards.app.slug,
     cards.ai.slug,

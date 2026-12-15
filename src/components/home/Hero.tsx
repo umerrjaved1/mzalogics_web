@@ -4,30 +4,47 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ArrowDisc } from "@/components/ui/Button";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { HeroFeatureGraphics, type HeroShot } from "@/components/ui/DeviceMockup";
+import { HeroShowcase, type ShowcaseSlide } from "@/components/home/HeroShowcase";
 import { Counter } from "@/components/ui/Counter";
 import { Parallax } from "@/components/ui/Parallax";
 import { BookCallButton } from "@/components/conversion/BookCallButton";
 import { site } from "@/lib/site";
 import { resolveLocal } from "@/lib/media";
-import { heroWork } from "@/content/work-picks";
+import { heroSlides } from "@/content/work-picks";
+import { playStats } from "@/content/play-stats";
 import { getLocalizer } from "@/lib/i18n/server";
 
-/* Real project graphics from the strongest work: the best-looking site, the
-   most downloaded app and the most downloaded AI app (see work-picks.ts).
-   Ordered back-to-front, so the last card sits on top. */
-function heroShots(t: (text: string) => string): HeroShot[] {
+/* The six best-looking projects, one big featured image at a time (see
+   heroSlides in work-picks.ts). Large WebP copies keep each slide ~40 KB. */
+function heroSlideData(t: (text: string) => string): ShowcaseSlide[] {
   const alt = (key: string, title: string) => t(key).replace("{title}", title);
-  const { site, app, ai } = heroWork();
-  const heroApps = [
-    { slug: site.slug, title: alt("{title} — website by MZA Logics", site.title), eyebrow: "Web platform" },
-    { slug: app.slug, title: alt("{title} — Android app by MZA Logics", app.title), eyebrow: "Android" },
-    { slug: ai.slug, title: alt("{title} — AI app by MZA Logics", ai.title), eyebrow: "AI app" },
-  ];
-  return heroApps.flatMap((item) => {
-    // 720px WebP copy (~25 KB) for the small hero cards; full JPG as fallback.
-    const src = resolveLocal(`/media/work/sm/${item.slug}.webp`) ?? resolveLocal(`/media/work/${item.slug}.jpg`);
-    return src ? [{ src, alt: item.title, href: `/work/${item.slug}`, eyebrow: item.eyebrow }] : [];
+  return heroSlides().flatMap((study) => {
+    const src =
+      resolveLocal(`/media/work/md/${study.slug}.webp`) ??
+      resolveLocal(`/media/work/sm/${study.slug}.webp`) ??
+      resolveLocal(`/media/work/${study.slug}.jpg`);
+    if (!src) return [];
+    const thumb = resolveLocal(`/media/work/sm/${study.slug}.webp`) ?? src;
+    const isApp = Boolean(study.storeUrl);
+    const isAi = study.industry === "AI & photo";
+    return [
+      {
+        src,
+        thumb,
+        href: `/work/${study.slug}`,
+        title: study.title,
+        eyebrow: !isApp ? "Web platform" : isAi ? "AI app" : "Android",
+        alt: alt(
+          !isApp
+            ? "{title} — website by MZA Logics"
+            : isAi
+              ? "{title} — AI app by MZA Logics"
+              : "{title} — Android app by MZA Logics",
+          study.title,
+        ),
+        installs: isApp ? playStats[study.slug]?.installs : undefined,
+      },
+    ];
   });
 }
 
@@ -105,7 +122,7 @@ export async function Hero() {
         </div>
 
         <Parallax distance={28} className="rise-in rise-in-2 relative z-10 w-full min-w-0 overflow-hidden">
-          <HeroFeatureGraphics shots={heroShots(t)} />
+          <HeroShowcase slides={heroSlideData(t)} />
         </Parallax>
       </Container>
     </section>
