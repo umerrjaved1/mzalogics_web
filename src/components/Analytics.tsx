@@ -3,18 +3,23 @@
 import Script from "next/script";
 import { useEffect } from "react";
 import { track } from "@/lib/analytics";
+import { startFirebaseAnalytics } from "@/lib/firebase";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const PLAUSIBLE = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 const CALENDAR = process.env.NEXT_PUBLIC_CALENDAR_URL ?? "";
 
 /**
- * Loads GA4 (NEXT_PUBLIC_GA_ID) and/or Plausible only when configured, and
+ * Starts Firebase Analytics (GA4 property G-F5G3VFCE26), loads Plausible
+ * when configured, and
  * tracks outbound contact clicks (WhatsApp, email, phone) site-wide with one
  * delegated listener, so no link needs its own handler. Parameters never
  * include the address or number itself.
  */
 export function Analytics() {
+  useEffect(() => {
+    startFirebaseAnalytics().catch(() => {});
+  }, []);
+
   useEffect(() => {
     function onClick(event: MouseEvent) {
       const link = (event.target as Element | null)?.closest?.("a[href]");
@@ -50,14 +55,7 @@ export function Analytics() {
 
   return (
     <>
-      {GA_ID ? (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
-          </Script>
-        </>
-      ) : null}
+      {/* GA4 comes from Firebase Analytics (it loads gtag.js itself), so no separate tag here. */}
       {PLAUSIBLE ? (
         <Script defer data-domain={PLAUSIBLE} src="https://plausible.io/js/script.js" strategy="afterInteractive" />
       ) : null}
