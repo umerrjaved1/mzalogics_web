@@ -745,31 +745,49 @@ export function HeroFeatureGraphics({ shots, className }: { shots: HeroShot[]; c
         </div>
 
         {deck.map((shot, i) => (
-          <Link
-            key={shot.src}
-            href={shot.href}
-            aria-label={`${shot.alt} — ${t("see the case study")}`}
-            className={cn(
-              "group absolute block overflow-hidden rounded-[26px] border border-white/70 bg-white p-1.5 shadow-[0_24px_60px_-22px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:z-40 hover:scale-[1.03] hover:rotate-0",
-              poses[i],
-            )}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={shot.src}
-              alt={shot.alt}
-              loading={i === deck.length - 1 ? "eager" : "lazy"}
-              className="aspect-[16/9] w-full rounded-[20px] object-cover"
-            />
-            <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy shadow-sm">
-              {t(shot.eyebrow ?? "Project")}
-            </span>
-          </Link>
+          // The outer box holds the pose (position + tilt); the inner link
+          // floats, so the two transforms never fight.
+          <div key={shot.src} className={cn("absolute hover:z-40", poses[i])}>
+            <Link
+              href={shot.href}
+              aria-label={`${shot.alt} — ${t("see the case study")}`}
+              style={{ animationDelay: `${i * -1.6}s`, animationDuration: `${6 + i}s` }}
+              className="animate-float group relative block rounded-[26px] bg-gradient-to-br from-white via-white/90 to-accent-cyan/60 p-[3px] shadow-[0_24px_60px_-22px_rgba(0,0,0,0.7)] transition-shadow duration-300 hover:shadow-[0_30px_70px_-18px_rgba(47,227,195,0.45)]"
+            >
+              <span className="relative block overflow-hidden rounded-[23px] bg-navy">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={720}
+                  height={405}
+                  loading={i === deck.length - 1 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy/70 to-transparent" />
+              </span>
+              <span
+                className={cn(
+                  "absolute left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy shadow-md",
+                  // The first card sits behind the others, so its label goes on the free top edge.
+                  i === 0 ? "top-4" : "bottom-4",
+                )}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan" aria-hidden="true" />
+                {t(shot.eyebrow ?? "Project")}
+              </span>
+            </Link>
+          </div>
         ))}
 
-        <div className="absolute inset-x-5 bottom-5 z-40 hidden gap-2 rounded-[26px] border border-white/15 bg-white/10 p-3 text-white shadow-2xl backdrop-blur-md sm:grid sm:grid-cols-3">
+        <div className="absolute inset-x-5 bottom-5 z-40 hidden gap-2 rounded-[26px] border border-white/15 bg-white/10 p-2.5 text-white shadow-2xl backdrop-blur-md sm:grid sm:grid-cols-3">
           {["Fixed scope", "Weekly demos", "Your code + IP"].map((item) => (
-            <div key={item} className="rounded-2xl bg-white/10 px-3 py-2 text-center text-xs font-semibold">
+            <div
+              key={item}
+              className="flex items-center justify-center gap-1 whitespace-nowrap rounded-2xl bg-white/10 px-1.5 py-2 text-center text-[11px] font-semibold lg:gap-1.5 lg:px-3 lg:text-xs"
+            >
+              <span className="text-accent-cyan" aria-hidden="true">✓</span>
               {t(item)}
             </div>
           ))}

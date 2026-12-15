@@ -10,7 +10,7 @@ import { Parallax } from "@/components/ui/Parallax";
 import { BookCallButton } from "@/components/conversion/BookCallButton";
 import { site } from "@/lib/site";
 import { resolveLocal } from "@/lib/media";
-import { topWork } from "@/content/work-picks";
+import { heroWork } from "@/content/work-picks";
 import { getLocalizer } from "@/lib/i18n/server";
 
 /* Real project graphics from the strongest work: the best-looking site, the
@@ -18,17 +18,15 @@ import { getLocalizer } from "@/lib/i18n/server";
    Ordered back-to-front, so the last card sits on top. */
 function heroShots(t: (text: string) => string): HeroShot[] {
   const alt = (key: string, title: string) => t(key).replace("{title}", title);
-  const top = topWork();
-  const site = top.site(0);
-  const app = top.otherApp(0);
-  const ai = top.aiApp(0);
+  const { site, app, ai } = heroWork();
   const heroApps = [
     { slug: site.slug, title: alt("{title} — website by MZA Logics", site.title), eyebrow: "Web platform" },
     { slug: app.slug, title: alt("{title} — Android app by MZA Logics", app.title), eyebrow: "Android" },
     { slug: ai.slug, title: alt("{title} — AI app by MZA Logics", ai.title), eyebrow: "AI app" },
   ];
   return heroApps.flatMap((item) => {
-    const src = resolveLocal(`/media/work/${item.slug}.jpg`);
+    // 720px WebP copy (~25 KB) for the small hero cards; full JPG as fallback.
+    const src = resolveLocal(`/media/work/sm/${item.slug}.webp`) ?? resolveLocal(`/media/work/${item.slug}.jpg`);
     return src ? [{ src, alt: item.title, href: `/work/${item.slug}`, eyebrow: item.eyebrow }] : [];
   });
 }

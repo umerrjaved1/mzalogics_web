@@ -22,19 +22,56 @@ const practiceBlend: Record<string, { sites: number; apps: number }> = {
 };
 
 /**
+ * The home hero's three cards, chosen for how striking the artwork is rather
+ * than purely by rank. Both apps are well downloaded and have a verified
+ * Google Play listing (see play-stats.ts), so the "headline apps need real
+ * numbers" rule still holds. If a pick ever goes missing, the ranked best is
+ * used instead.
+ */
+const HERO_APP = "all-video-player";
+const HERO_AI = "ai-voice-changer";
+
+export function heroWork() {
+  const top = topWork();
+  const find = (slug: string) =>
+    caseStudies.find((study) => study.slug === slug && study.storeUrl && playStats[slug]);
+  return {
+    site: top.site(0),
+    app: find(HERO_APP) ?? top.otherApp(0),
+    ai: find(HERO_AI) ?? top.aiApp(0),
+  };
+}
+
+/**
+ * The home category cards: the best site, app and AI app that the hero is not
+ * already showing, so no project repeats a screen apart.
+ */
+export function cardWork() {
+  const top = topWork();
+  const hero = heroWork();
+  const used = new Set([hero.site.slug, hero.app.slug, hero.ai.slug]);
+  const next = (pick: (index: number) => CaseStudy) => {
+    for (let i = 0; i < 6; i += 1) if (!used.has(pick(i).slug)) return pick(i);
+    return pick(0);
+  };
+  return { site: next(top.site), app: next(top.otherApp), ai: next(top.aiApp) };
+}
+
+/**
  * Slugs already shown higher up the home page (hero collage and category
  * cards), so the "Standout client sites" row can show different sites instead
  * of repeating the same images a screen apart.
  */
 export function homeAboveWorkSlugs(): Set<string> {
-  const top = topWork();
+  const hero = heroWork();
+  const cards = cardWork();
   return new Set([
-    top.site(0).slug,
-    top.otherApp(0).slug,
-    top.aiApp(0).slug,
-    top.otherApp(1).slug,
-    top.site(1).slug,
-    top.aiApp(1).slug,
+    hero.site.slug,
+    hero.app.slug,
+    hero.ai.slug,
+    cards.site.slug,
+    cards.app.slug,
+    cards.ai.slug,
     ...practiceProjects("mvp-prototyping").slice(0, 1).map((study) => study.slug),
   ]);
 }

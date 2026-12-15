@@ -4,7 +4,7 @@ import { Container, Eyebrow, Section } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { CloudMapScreen } from "@/components/ui/DeviceMockup";
 import { getLocalizer } from "@/lib/i18n/server";
-import { practiceProjects, topWork } from "@/content/work-picks";
+import { cardWork, practiceProjects } from "@/content/work-picks";
 
 /** A real project image for a category card; the same rankings as the Work page. */
 function projectImage(slug: string, alt: string) {
@@ -12,15 +12,12 @@ function projectImage(slug: string, alt: string) {
   return <img src={`/media/work/${slug}.jpg`} loading="lazy" decoding="async" alt={alt} className="aspect-video w-full bg-[#f4f6f8] object-contain object-center" />;
 }
 
-/* The category cards use the second-best pick of each kind (index 1), because
-   the hero already shows the best (index 0). See work-picks.ts. */
+/* The category cards use the best pick of each kind that the hero is not
+   already showing. See cardWork in work-picks.ts. */
 function buildScenes(t: (text: string) => string) {
   // Alt text keeps a {title} slot so one dictionary entry covers every project.
   const alt = (key: string, title: string) => t(key).replace("{title}", title);
-  const top = topWork();
-  const app = top.otherApp(1);
-  const site = top.site(1);
-  const ai = top.aiApp(1);
+  const { app, site, ai } = cardWork();
   const mvp = practiceProjects("mvp-prototyping")[0];
   return [
   {
