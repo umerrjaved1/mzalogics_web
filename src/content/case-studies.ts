@@ -216,6 +216,16 @@ export const allCaseStudies: CaseStudy[] = [
     siteUrl: "https://gracebayresorts.com/",
   }),
   webProject({
+    slug: "eshaafi",
+    title: "eShaafi",
+    industry: "Healthcare",
+    summary: "24/7 online doctors, labs, medicines and mental health care in Pakistan.",
+    approach: "Pages for doctor booking, lab tests, medicine delivery, subscription plans and corporate care.",
+    outcome: "The site is live at eshaafi.com.",
+    stack: ["Web"],
+    siteUrl: "https://www.eshaafi.com/",
+  }),
+  webProject({
     slug: "tempura-food-usa",
     title: "Tempura Foods",
     industry: "Food",
