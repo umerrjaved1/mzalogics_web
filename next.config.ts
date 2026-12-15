@@ -55,7 +55,7 @@ const nextConfig: NextConfig = {
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
           "font-src 'self' data:",
-          "connect-src 'self' https://plausible.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+          "connect-src 'self' https://plausible.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://firebaseinstallations.googleapis.com https://firebase.googleapis.com",
           `frame-src 'self'${frameOrigin ? ` ${frameOrigin}` : ""}`,
           "frame-ancestors 'self'",
           "base-uri 'self'",
