@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDisc, Button } from "@/components/ui/Button";
 import { Container, Eyebrow, Section } from "@/components/ui/Container";
+import { TrackView } from "@/components/TrackView";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { AiPractice } from "@/components/AiPractice";
@@ -98,6 +99,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <TrackView event="solution_viewed" label={service.slug} />
       <JsonLd data={serviceJsonLd(source)} />
       <JsonLd
         data={breadcrumbJsonLd([

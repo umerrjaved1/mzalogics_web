@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n/client";
 import { cn } from "@/lib/cn";
+import { track } from "@/lib/analytics";
 
 export type ShowcaseSlide = {
   src: string; // large image for the stage
@@ -146,7 +147,10 @@ export function HeroShowcase({ slides, className }: { slides: ShowcaseSlide[]; c
                 role="tab"
                 aria-selected={on}
                 aria-label={slide.title}
-                onClick={() => setActive(i)}
+                onClick={() => {
+                  setActive(i);
+                  track("hero_slide_selected", { item: slide.href.replace("/work/", "") });
+                }}
                 className={cn(
                   "relative overflow-hidden rounded-xl border bg-navy transition duration-300",
                   on ? "border-accent-cyan opacity-100 shadow-[0_0_0_2px_rgba(47,227,195,0.35)]" : "border-white/15 opacity-60 hover:opacity-100",

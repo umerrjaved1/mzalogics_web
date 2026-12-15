@@ -17,7 +17,13 @@ export type AnalyticsEvent =
   | "booking_completed"
   | "pricing_viewed"
   | "case_study_viewed"
-  | "prototype_offer_clicked";
+  | "prototype_offer_clicked"
+  | "solution_viewed"
+  | "work_project_clicked"
+  | "play_store_clicked"
+  | "social_clicked"
+  | "hero_slide_selected"
+  | "scroll_depth";
 
 type Params = Record<string, string | number | boolean>;
 
